@@ -287,8 +287,11 @@ describe('GitHub release contract', () => {
     expect(packageJson.build.publish).toEqual([
       { provider: 'github', owner: 'lingda-ai', repo: 'dsh-desktop' }
     ])
-    expect(packageJson.build.win.verifyUpdateCodeSignature).toBe(true)
-    expect(packageJson.build.win.signtoolOptions.publisherName).toBe('Beijing Shuju Xiangsu Intelligence Technology Co., Ltd.')
+    // 自有发布主体：当前没有可用的 Windows 代码签名证书，更新发布者校验保持关闭；
+    // 取得证书后把 publisherName 改成证书 Subject 的 CN 并恢复该校验，见 docs/release-runbook.md。
+    expect(packageJson.build.win.verifyUpdateCodeSignature).toBe(false)
+    expect(packageJson.build.win.signtoolOptions.publisherName).toBe('Lingda')
+    expect(packageJson.build.win.signtoolOptions.publisherName).not.toMatch(/Beijing Shuju|Xiangsu|DeepSeek|DataElement/i)
     for (const asset of [
       'latest-mac-arm64.yml',
       'latest-mac-x64.yml',

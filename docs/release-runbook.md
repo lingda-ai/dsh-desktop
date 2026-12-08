@@ -116,7 +116,20 @@ The persistent UKey signing worker uses its local npm download cache. Its `setup
 
 The workflow pins Jsign 7.5 by SHA-256 and uses the SafeNet `ETOKEN` store, SHA-256 signing, and a DigiCert RFC 3161 timestamp with 6 progressive backoff retries (`attempt * 10s`) for the final installer and PE binaries, aligning retry resilience across Apple Silicon, Intel and Windows. GitHub injects the PIN only into the signing step. The step copies it to a mode-`600` temporary file, removes it from the shell environment, and deletes the file when the step exits. The workflow never prints the PIN or passes it as a command-line argument.
 
-The configured update publisher is `Beijing Shuju Xiangsu Intelligence Technology Co., Ltd.`, taken from the signed v0.9.2 installer. If the signing certificate changes, update `build.win.signtoolOptions.publisherName` only after checking the new certificate subject and the updater's signature verification on an installed Windows build. After a tag release succeeds, verify that the Windows installer shows the expected publisher and a valid RFC 3161 timestamp in its Digital Signatures properties. Never reuse a published tag; fix the issue and release a new version.
+### 更新发布者主体
+
+`build.win.signtoolOptions.publisherName` 是本产品自己的签名主体，当前值为占位 `Lingda`；`build.win.verifyUpdateCodeSignature` 为 `false`，表示发布侧尚无自有 Windows 代码签名证书，安装包按未签名发布，Windows 只显示 SmartScreen 提示，更新不做发布者校验。
+
+取得自有代码签名证书后，按顺序做三件事：
+
+1. 用 `signtool verify /pa /v` 读出证书 Subject 的 `CN`，原样写入 `build.win.signtoolOptions.publisherName`。该值同时写进打包后的 `app-update.yml`，`scripts/verify/prepare-signature-fixtures.mjs` 会断言签名 Subject 的 `CN` 等于它。
+2. 把 `build.win.verifyUpdateCodeSignature` 改回 `true`，并同步更新 `test/release.test.ts` 里对应的两条断言。
+3. 发一个版本，在已安装的 Windows 机器上验证安装器「数字签名」页的发布者与 RFC 3161 时间戳，并确认一次真实更新能装上。
+
+**不得**把 `publisherName` 填成第三方公司的名称。上游的签名主体属于上游，本产品用自己的证书签名；两者不一致时 Windows 会判定更新签名无效，自动更新会被拒绝。
+
+Windows 签名本身走 `sign-windows` 自建 macOS runner 与 SafeNet UKey（见上文），该 runner 与证书只在本产品自己的发布流程里使用。没有 UKey 时只能发未签名安装包，不能临时借用他方证书。
+
 
 ### App notarization network recovery
 
