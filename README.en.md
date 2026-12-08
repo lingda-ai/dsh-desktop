@@ -61,27 +61,15 @@ It installs Skyport, Replay, Quota, Vault and Ledger in one step. Tower and Hubl
 
 ### What you see after installing
 
-The meta package adds five panels across four places in the UI. No extra window is needed:
+The meta package adds five panels across four places in the UI. No extra window is needed.
 
-```mermaid
-flowchart LR
-    subgraph S["Sidebar"]
-        A["Ledger<br/>session tokens / cost / cache hit"]
-        B["Quota<br/>today's budget left / breaker state"]
-    end
-    subgraph M["Main area"]
-        C["Skyport cockpit<br/>spend · budget left · rollback available"]
-    end
-    subgraph T["Task detail"]
-        D["Replay timeline<br/>step duration and hotspot attribution"]
-    end
-    subgraph G["Settings"]
-        E["Vault<br/>snapshots and one-click rollback"]
-    end
-    A -.-> C
-    B -.-> C
-    E -.-> C
-```
+![Where the plugin panels sit](docs/assets/plugin-panel-map.png)
+
+> This is a layout schematic showing where each panel lands. Real rendering follows the version and window width.
+
+For a real render, here is the ledger at three widths with the same session data:
+
+![Ledger panel, real render](docs/assets/plugin-ledger.png)
 
 | Location | Panel | What you see first |
 |---|---|---|

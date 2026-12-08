@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 880" width="1440" height="880" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="1440" height="880" fill="#ffffff"/>
+
+  <!-- window -->
+  <rect x="32" y="26" width="1376" height="800" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <path d="M32 62 h1376" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="60" cy="44" r="5" fill="#e2e8f0"/>
+  <circle cx="78" cy="44" r="5" fill="#e2e8f0"/>
+  <circle cx="96" cy="44" r="5" fill="#e2e8f0"/>
+  <text x="120" y="49" font-size="12.5" fill="#64748b">Lingda DSH Desktop</text>
+  <text x="1380" y="49" font-size="11.5" fill="#94a3b8" text-anchor="end">布局示意 · schematic</text>
+
+  <!-- sidebar -->
+  <rect x="32" y="63" width="322" height="763" fill="#f8fafc"/>
+  <path d="M354 63 v763" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- 1 ledger -->
+  <rect x="52" y="86" width="282" height="256" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="70" y="112" font-size="13" font-weight="600" fill="#0f172a">账本</text>
+  <text x="316" y="112" font-size="11" fill="#94a3b8" text-anchor="end">会话</text>
+  <text x="70" y="152" font-size="26" font-weight="700" fill="#0f172a">¥0.0458</text>
+  <text x="70" y="172" font-size="11" fill="#64748b">缓存命中 63% · 已省 ¥0.0153</text>
+  <text x="70" y="200" font-size="10.5" fill="#94a3b8">预算 ¥0.0500</text>
+  <text x="316" y="200" font-size="10.5" fill="#0f172a" text-anchor="end">已用 92%</text>
+  <rect x="70" y="208" width="246" height="6" rx="3" fill="#e2e8f0"/>
+  <rect x="70" y="208" width="226" height="6" rx="3" fill="#0d9488"/>
+  <g font-size="10.5" fill="#475569">
+    <text x="70" y="238">未缓存输入</text><text x="316" y="238" text-anchor="end">9,260 tok</text>
+    <text x="70" y="258">缓存命中</text><text x="316" y="258" text-anchor="end">15,660 tok</text>
+    <text x="70" y="278">输出</text><text x="316" y="278" text-anchor="end">1,462 tok</text>
+    <text x="70" y="298">最贵一步</text><text x="316" y="298" text-anchor="end">模型 T2-S1</text>
+  </g>
+  <path d="M70 310 h246" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="70" y="328" font-size="10.5" fill="#94a3b8">归档与回看</text>
+
+  <!-- 2 quota -->
+  <rect x="52" y="362" width="282" height="212" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="70" y="388" font-size="13" font-weight="600" fill="#0f172a">航油</text>
+  <text x="316" y="388" font-size="11" fill="#94a3b8" text-anchor="end">周期额度</text>
+  <g font-size="10.5" fill="#475569">
+    <text x="70" y="414">今日</text><text x="316" y="414" text-anchor="end">15%</text>
+    <text x="70" y="450">本周</text><text x="316" y="450" text-anchor="end">42%</text>
+    <text x="70" y="486">本月</text><text x="316" y="486" text-anchor="end">61%</text>
+  </g>
+  <rect x="70" y="422" width="246" height="5" rx="2.5" fill="#e2e8f0"/><rect x="70" y="422" width="37" height="5" rx="2.5" fill="#0d9488"/>
+  <rect x="70" y="458" width="246" height="5" rx="2.5" fill="#e2e8f0"/><rect x="70" y="458" width="103" height="5" rx="2.5" fill="#0d9488"/>
+  <rect x="70" y="494" width="246" height="5" rx="2.5" fill="#e2e8f0"/><rect x="70" y="494" width="150" height="5" rx="2.5" fill="#f59e0b"/>
+  <rect x="70" y="520" width="246" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="82" y="542" font-size="10.5" fill="#475569">熔断：未触发 · 到线降级到 v4-flash</text>
+
+  <!-- main -->
+  <text x="386" y="104" font-size="11" fill="#94a3b8">主区域</text>
+  <rect x="386" y="112" width="602" height="286" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="406" y="140" font-size="13" font-weight="600" fill="#0f172a">空港 · 驾驶舱</text>
+  <text x="968" y="140" font-size="11" fill="#94a3b8" text-anchor="end">今天</text>
+  <g>
+    <rect x="406" y="156" width="182" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="420" y="180" font-size="10.5" fill="#64748b">今日花费</text>
+    <text x="420" y="212" font-size="22" font-weight="700" fill="#0f172a">¥1.284</text>
+
+    <rect x="596" y="156" width="182" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="610" y="180" font-size="10.5" fill="#64748b">预算余量</text>
+    <text x="610" y="212" font-size="22" font-weight="700" fill="#0f172a">¥0.716</text>
+
+    <rect x="786" y="156" width="182" height="76" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="800" y="180" font-size="10.5" fill="#64748b">可回滚</text>
+    <text x="800" y="212" font-size="22" font-weight="700" fill="#0f172a">3 个快照</text>
+  </g>
+  <!-- sparkline -->
+  <text x="406" y="262" font-size="10.5" fill="#94a3b8">最近 7 天消耗</text>
+  <path d="M406 336 L466 316 L526 324 L586 296 L646 304 L706 276 L766 286 L826 262 L886 270 L946 246"
+        fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M406 336 L466 316 L526 324 L586 296 L646 304 L706 276 L766 286 L826 262 L886 270 L946 246 L946 352 L406 352 Z"
+        fill="#0d9488" opacity="0.06"/>
+  <g stroke="#f1f5f9" stroke-width="1">
+    <path d="M406 352 h540"/><path d="M406 300 h540"/>
+  </g>
+
+  <!-- 5 vault -->
+  <rect x="386" y="420" width="602" height="252" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="406" y="448" font-size="13" font-weight="600" fill="#0f172a">机库 · 快照</text>
+  <text x="968" y="448" font-size="11" fill="#94a3b8" text-anchor="end">设置页</text>
+  <g font-size="10.5">
+    <rect x="406" y="462" width="562" height="52" rx="8" fill="#f8fafc"/>
+    <text x="422" y="484" fill="#0f172a">装 quota 前</text>
+    <text x="422" y="502" fill="#94a3b8">12-08 09:14 · 12 个插件文件变更</text>
+    <text x="952" y="492" fill="#0d9488" text-anchor="end">回滚</text>
+
+    <rect x="406" y="522" width="562" height="52" rx="8" fill="#f8fafc"/>
+    <text x="422" y="544" fill="#0f172a">改 profile</text>
+    <text x="422" y="562" fill="#94a3b8">12-08 08:52 · 凭据未复制</text>
+    <text x="952" y="552" fill="#0d9488" text-anchor="end">回滚</text>
+
+    <rect x="406" y="582" width="562" height="52" rx="8" fill="#f8fafc"/>
+    <text x="422" y="604" fill="#0f172a">装 ledger 前</text>
+    <text x="422" y="622" fill="#94a3b8">12-07 21:30 · 3 个文件变更</text>
+    <text x="952" y="612" fill="#0d9488" text-anchor="end">回滚</text>
+  </g>
+
+  <!-- 4 replay -->
+  <text x="1014" y="104" font-size="11" fill="#94a3b8">任务详情</text>
+  <rect x="1014" y="112" width="366" height="560" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="1034" y="140" font-size="13" font-weight="600" fill="#0f172a">黑匣子 · 时间轴</text>
+  <text x="1360" y="140" font-size="11" fill="#94a3b8" text-anchor="end">只记结构</text>
+
+  <path d="M1052 172 v448" stroke="#e2e8f0" stroke-width="1.5"/>
+  <g>
+    <circle cx="1052" cy="186" r="5" fill="#0d9488"/>
+    <text x="1070" y="184" font-size="11.5" font-weight="600" fill="#0f172a">模型 T3-S1</text>
+    <text x="1070" y="200" font-size="10.5" fill="#94a3b8">11:13 · 18,200 tok</text>
+    <rect x="1330" y="176" width="30" height="16" rx="8" fill="#fef3c7"/>
+    <text x="1345" y="188" font-size="9.5" fill="#b45309" text-anchor="middle">最慢</text>
+
+    <circle cx="1052" cy="248" r="4" fill="#cbd5e1"/>
+    <text x="1070" y="246" font-size="11.5" fill="#334155">工具 tools/kb</text>
+    <text x="1070" y="262" font-size="10.5" fill="#94a3b8">11:13 · 1.8s</text>
+
+    <circle cx="1052" cy="310" r="4" fill="#cbd5e1"/>
+    <text x="1070" y="308" font-size="11.5" fill="#334155">模型 T2-S1</text>
+    <text x="1070" y="324" font-size="10.5" fill="#94a3b8">11:12 · 7,920 tok</text>
+
+    <circle cx="1052" cy="372" r="4" fill="#cbd5e1"/>
+    <text x="1070" y="370" font-size="11.5" fill="#334155">上下文压缩</text>
+    <text x="1070" y="386" font-size="10.5" fill="#94a3b8">11:10 · 42.0k → 8.6k</text>
+
+    <circle cx="1052" cy="434" r="4" fill="#cbd5e1"/>
+    <text x="1070" y="432" font-size="11.5" fill="#334155">工具 tools/report</text>
+    <text x="1070" y="448" font-size="10.5" fill="#94a3b8">11:09 · 0.9s</text>
+  </g>
+  <rect x="1034" y="480" width="326" height="168" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="1048" y="504" font-size="10.5" fill="#64748b">会话对比</text>
+  <g font-size="10.5" fill="#475569">
+    <text x="1048" y="528">本次 · 3 步 · ¥0.0106</text>
+    <text x="1048" y="550">对照 · 5 步 · ¥0.0184</text>
+    <text x="1048" y="572" fill="#b45309">差异：多两次工具往返</text>
+  </g>
+  <path d="M1048 592 h60 M1048 600 h96 M1048 608 h44" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+
+</svg>
