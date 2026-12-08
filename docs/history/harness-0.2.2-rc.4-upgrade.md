@@ -49,7 +49,7 @@
 - Host 在 `loadProfileDirectory` 之前设置 `DSH_PRIMARY_RUNTIME`，值来自启动参数第 4 项。
 - `dsh-desktop-office` 不再挂载 `skill-office` 和 `workspace-dependencies`，也不再要求 CLI 路径。运行时校验失败时只跳过模板写入。
 - 安装包不再复制或改写官方 `office-skills`。Word 模板路由留在 composer 上下文，PPT 路由留在 PPT 模式。
-- `ui-account-notifications` 在普通 profile 和 Safe Mode 都禁用。更新仍只走 `https://dshdesktop.com/updates/latest/`。
+- `ui-account-notifications` 在普通 profile 和 Safe Mode 都禁用。更新仍只走 `https://github.com/lingda-ai/dsh-desktop
 
 Windows 上普通对话是否还会用 `Compress-Archive` 打出反斜杠 ZIP，这次没有在 Windows 上测，先不给 `dsh-skill-office` 加补丁。签名、公证和 Windows 打包也还没做。
 
@@ -72,7 +72,7 @@ Windows 上普通对话是否还会用 `Compress-Archive` 打出反斜杠 ZIP，
 | `v0.2.1-rc.4/sandbox-unsupported-policy-error` | 不适用。桌面不引用已删除的错误类型。 |
 | `css-anchored-menus` | 不适用。宿主插件没有 `useAnchoredPosition` 或 `Menu.getAnchorRect`。 |
 | `cua-source-dev-helper` | 不适用。我们不从源码构建官方 helper，使用包内 `DSH Computer Use.app`。 |
-| `desktop-stable-channel` | 有意差异。官方稳定渠道改名 `stable`。产品更新地址仍是 `https://dshdesktop.com/updates/latest/`，不接入渠道切换。 |
+| `desktop-stable-channel` | 有意差异。官方稳定渠道改名 `stable`。产品更新地址仍是 `https://github.com/lingda-ai/dsh-desktop |
 | `llm-error-builtin-codes`、`retained-ptc-timeout`、`session-header-menu`、`subagent-explicit-reasoning` | 不适用。桌面没有直接构造这些 API。 |
 | `web-search-credential-modes`、`web-search-default-provider`、`web-search-billing` | 适配。产品补丁和 Safe Mode 都没有设置 `web.searchProvider`，也没有旧的 `web-deepseek-api` 共享 `baseURL`。搜索默认改为 DeepSeek Search API，凭据跟随模型路由。更新说明需要告诉用户：搜索可能按 Search API 计费，而不再算作模型 token。 |
 | `chat-process-activity-context` | 不适用。桌面不读取 `ProcessActivity` 的新字段。 |

@@ -1,6 +1,6 @@
 # Windows 工作台批准安装验收修复
 
-[Windows run 46852050666](https://github.com/dataelement/dsh-desktop/actions/runs/46852050666/job/143359051653) 已通过同版本 CUA 原生编译、完整测试、恢复 UI、开发包组装与安装取消检查；失败点在工作台脚本批准的实际页面操作。普通无脚本包已安装并启用，带脚本包首次正确拒绝并展示来源绑定的待批准键。
+[Windows run 46852050666](https://github.com/lingda-aient/dsh-desktop/actions/runs/46852050666/job/143359051653) 已通过同版本 CUA 原生编译、完整测试、恢复 UI、开发包组装与安装取消检查；失败点在工作台脚本批准的实际页面操作。普通无脚本包已安装并启用，带脚本包首次正确拒绝并展示来源绑定的待批准键。
 
 ## 定位证据
 

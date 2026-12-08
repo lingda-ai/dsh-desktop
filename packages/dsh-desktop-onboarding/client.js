@@ -61,14 +61,14 @@ window.__ModuleLoader__.load({
       ? window.__DSH_PRODUCT_NAME__ : 'DSH Desktop'
     const en = {
       brandName: `${productName}`,
-      brandBy: 'by dataelem',
+      brandBy: 'by lingda-ai',
       step0Title: 'Internal Testing Notice',
       declarationBody: "DeepSeek Harness 0.1 remains in testing for Harness developers. Many areas need further improvement, and we welcome feedback from the developer community. DeepSeek Harness's core plugins and foundational APIs will continue to evolve rapidly over the coming months.\n\nWe look forward to exploring the limits of intelligence with developers around the world, building on open-source, open, reusable, and composable infrastructure. We welcome Harness developers everywhere to join the DSH plugin ecosystem.",
       desktopIntroTitle: `About ${productName}`,
       desktopIntroBody: `${productName} provides a local-first, cross-platform desktop experience for DeepSeek Harness.`,
-      officialSite: 'DSH Desktop official site',
-      officialSiteUrl: 'https://www.dshdesktop.com/',
-      desktopIntroFeedback: 'For DSH Desktop, report issues on its GitHub repository or contact the project through its official site.',
+      officialSite: 'GitHub repository',
+      officialSiteUrl: 'https://github.com/lingda-ai/dsh-desktop',
+      desktopIntroFeedback: 'Report issues on the GitHub repository.',
       configureModel: 'Configure a model',
       later: 'Maybe later',
       saveFailed: 'Could not save your acknowledgment. Please try again.'
@@ -76,14 +76,14 @@ window.__ModuleLoader__.load({
 
     const zh = {
       brandName: `${productName}`,
-      brandBy: 'by dataelem',
+      brandBy: 'by lingda-ai',
       step0Title: '内测声明',
       declarationBody: 'DeepSeek Harness 目前的 0.1 版本仍处在面向 Harness 开发者进行测试的阶段，还有许多地方需要持续改进和打磨，希望听取广大开发者的反馈建议。预计 DeepSeek Harness 的核心插件以及基础 API 都会在接下来的一段时间内快速迭代、持续演化。\n\n我们期待与全球开发者一起，在开源、开放、可复用、可组合的基础设施之上，共同探索智能上限。欢迎全球 Harness 开发者加入 DSH 插件生态。',
       desktopIntroTitle: `关于 ${productName}`,
       desktopIntroBody: `${productName} 为 DeepSeek Harness 提供本地优先、跨平台的桌面体验。`,
-      officialSite: 'DSH Desktop 官网',
-      officialSiteUrl: 'https://dshdesktop.com/zh/',
-      desktopIntroFeedback: 'DSH Desktop 的问题和建议可提交至其 GitHub 仓库，或通过其官网联系项目。',
+      officialSite: 'GitHub 仓库',
+      officialSiteUrl: 'https://github.com/lingda-ai/dsh-desktop',
+      desktopIntroFeedback: 'DSH Desktop 的问题和建议请提交至 GitHub 仓库。',
       configureModel: '去配置模型',
       later: '稍后再说',
       saveFailed: '未能保存确认，请重试。'
@@ -124,12 +124,12 @@ window.__ModuleLoader__.load({
     }
 
     // The internal-testing declaration together with the DSH Desktop /
-    // DataElem introduction and the project's public links. External links
+    // Product introduction and the project's public links. External links
     // open in the system browser via the main process's window-open handler.
     function NoticeBody({ t }) {
       const paragraphs = t('declarationBody').split('\n\n')
       const links = [
-        { label: 'DSH Desktop GitHub', href: 'https://github.com/dataelement/dsh-desktop', icon: GitHubMark },
+        { label: 'DSH Desktop GitHub', href: 'https://github.com/lingda-aient/dsh-desktop', icon: GitHubMark },
         { label: t('officialSite'), href: t('officialSiteUrl'), icon: IconGlobeOutlineRegular }
       ]
       return React.createElement(

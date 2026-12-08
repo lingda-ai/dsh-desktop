@@ -7,7 +7,7 @@ import { pullNumberFrom, readSubmissionStatus } from '../packages/dsh-desktop-wo
 
 afterEach(() => { vi.unstubAllGlobals() })
 
-const LINK = 'https://github.com/dataelement/awesome-dsh-workbench/pull/12'
+const LINK = 'https://github.com/lingda-aient/awesome-dsh-workbench/pull/12'
 const pull = (patch = {}) => ({ html_url: LINK, title: 'Add project helper', user: { login: 'author' }, updated_at: '2026-09-21T00:00:00Z', state: 'open', draft: false, merged_at: null, ...patch })
 const github = (pullBody, reviews = []) => vi.fn(async (url) => Response.json(url.includes('/reviews') ? reviews : pullBody))
 
@@ -15,9 +15,9 @@ describe('workbench submission status', () => {
   it('accepts only pull requests in the market repository', () => {
     expect(pullNumberFrom(LINK)).toBe(12)
     expect(pullNumberFrom(`${LINK}?w=1`)).toBe(12)
-    expect(pullNumberFrom(' https://GitHub.com/dataelement/awesome-dsh-workbench/pull/7/ ')).toBe(7)
-    for (const bad of ['https://github.com/other/repo/pull/1', 'https://github.com/dataelement/awesome-dsh-workbench/issues/1', 'http://github.com/dataelement/awesome-dsh-workbench/pull/1', '', undefined]) {
-      expect(() => pullNumberFrom(bad)).toThrow(/dataelement\/awesome-dsh-workbench/)
+    expect(pullNumberFrom(' https://GitHub.com/lingda-aient/awesome-dsh-workbench/pull/7/ ')).toBe(7)
+    for (const bad of ['https://github.com/other/repo/pull/1', 'https://github.com/lingda-aient/awesome-dsh-workbench/issues/1', 'http://github.com/lingda-aient/awesome-dsh-workbench/pull/1', '', undefined]) {
+      expect(() => pullNumberFrom(bad)).toThrow(/lingda-aient\/awesome-dsh-workbench/)
     }
   })
 

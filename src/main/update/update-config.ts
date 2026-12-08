@@ -5,9 +5,9 @@ export interface DesktopUpdateConfig {
 }
 
 export const DEFAULT_UPDATE_CONFIG: Readonly<DesktopUpdateConfig> = Object.freeze({
-  updatesBaseUrl: 'https://dshdesktop.com/updates/',
+  updatesBaseUrl: 'https://updates.example.invalid/',
   strategy: 'policy',
-  policyUrl: 'https://dshdesktop.com/crash/v1/updates/check'
+  policyUrl: 'https://updates.example.invalid/check'
 })
 
 function httpsUrl(value: unknown, field: string): URL {

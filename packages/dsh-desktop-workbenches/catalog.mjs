@@ -2,7 +2,8 @@ import { mkdir, open, rename, unlink, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { randomUUID } from 'node:crypto'
 
-const DEFAULT_CATALOG_URL = 'https://market.dshdesktop.com/index.json'
+// 本分支不接入外部工作台市场；留空时目录服务直接报不可用，不发外部请求。
+const DEFAULT_CATALOG_URL = ''
 const MAX_CATALOG_BYTES = 2 * 1024 * 1024
 const FETCH_TIMEOUT_MS = 30_000
 const CACHE_MAX_AGE_MS = 15 * 60 * 1000

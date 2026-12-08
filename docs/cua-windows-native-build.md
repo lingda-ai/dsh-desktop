@@ -2,7 +2,7 @@
 
 ## 问题与权威输入
 
-PR #974 的 Windows job [142798954148](https://github.com/dataelement/dsh-desktop/actions/runs/46691212763/job/142798954148) 在产品边界检查中发现 native/bin/win-x64/dsh-cua-windows.exe 不存在。2026-12-02 实际下载 npm 官方与 lock 指向的 npmmirror exact 0.2.3-alpha.3 tarball，两者均为 49,720 bytes、38 个文件；SHA-512 均与 package-lock.json 一致，SHA-256 均为 0193c69d69f1d6d2b98201e8858d2408c4aba7bd0b7b31995b96090411b2bb16。包没有 native 目录，既缺二进制也缺 C# 工程，安装成功不能补齐。
+PR #974 的 Windows job [142798954148](https://github.com/lingda-aient/dsh-desktop/actions/runs/46691212763/job/142798954148) 在产品边界检查中发现 native/bin/win-x64/dsh-cua-windows.exe 不存在。2026-12-02 实际下载 npm 官方与 lock 指向的 npmmirror exact 0.2.3-alpha.3 tarball，两者均为 49,720 bytes、38 个文件；SHA-512 均与 package-lock.json 一致，SHA-256 均为 0193c69d69f1d6d2b98201e8858d2408c4aba7bd0b7b31995b96090411b2bb16。包没有 native 目录，既缺二进制也缺 C# 工程，安装成功不能补齐。
 
 [官方 npm metadata](https://registry.npmjs.org/@deepseek-ai%2fdsh-cua-windows) 当时只发布到 alpha.3；[alpha.3 release](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3) 无 assets，公开 Actions artifacts 列表为空。未使用猜测地址或其它版本的 JS/helper。
 

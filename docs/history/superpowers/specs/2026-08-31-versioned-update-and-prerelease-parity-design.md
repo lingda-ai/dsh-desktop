@@ -7,7 +7,7 @@
 
 ### 更新分发现状
 
-- `electron-builder` 的 publish 配置为 `generic`，feed 固定为 `https://dshdesktop.com/updates/latest/`。
+- `electron-builder` 的 publish 配置为 `generic`，feed 固定为 `https://github.com/lingda-ai/dsh-desktop
 - `dshdesktop.com/updates/latest/` 由 nginx `302` 跳转到 ModelScope 仓库 `alexyaojin/dsh-desktop` 的 `releases/latest/` 目录。
 - `release.yml` 的 `publish` job（仅 `v*` tag）把 `release-assets/`（含 `latest*.yml`、安装包、blockmap）`upload_folder` 到 ModelScope `releases/latest/`，同时创建 / 更新 GitHub Release。
 - 客户端更新状态机在 `src/main/update/`：`update-manager.ts`（IPC + electron-updater 编排）、`update-state.ts`（reducer）、`update-policy.ts`（常量）、`skipped-version.ts`（"跳过此版本"持久化）。`autoUpdater.autoDownload = false`、`allowPrerelease = false`、`allowDowngrade` 未设置（默认 false）。
@@ -128,7 +128,7 @@ runs-on: ubuntu-24.04
        {
          "generatedAt": "<ISO8601>",
          "versions": [
-           { "version": "1.2.3", "tag": "v1.2.3", "archiveUrl": "https://dshdesktop.com/updates/archive/1.2.3/" }
+           { "version": "1.2.3", "tag": "v1.2.3", "archiveUrl": "https://github.com/lingda-ai/dsh-desktop }
          ]
        }
        ```
@@ -174,9 +174,9 @@ location ~ ^/updates/prerelease/(?<tag>[^/]+)/(?<file>.+)$ {
 **新模块 `src/main/update/version-catalog.ts`**（纯逻辑 + 可注入 fetch）
 
 - 常量：
-  - `VERSION_INDEX_URL = 'https://dshdesktop.com/updates/versions.json'`
-  - `STABLE_FEED_URL = 'https://dshdesktop.com/updates/latest/'`
-  - `archiveFeedUrl(version: string): string` → `https://dshdesktop.com/updates/archive/${version}/`
+  - `VERSION_INDEX_URL = 'https://github.com/lingda-ai/dsh-desktop
+  - `STABLE_FEED_URL = 'https://github.com/lingda-ai/dsh-desktop
+  - `archiveFeedUrl(version: string): string` → `https://github.com/lingda-ai/dsh-desktop
 - `compareVersions(a: string, b: string): -1 | 0 | 1` —— 三段式主版本比较 + 简单预发布后缀处理（`1.2.3-rc.1` < `1.2.3`）。够用即可，不引依赖。
 - `parseVersionIndex(raw: unknown): AvailableRelease[]` —— 校验 shape，丢弃非法项。
 - `fetchAvailableReleases(currentVersion: string, fetchImpl = globalThis.fetch): Promise<AvailableRelease[]>`
@@ -288,7 +288,7 @@ location ~ ^/updates/prerelease/(?<tag>[^/]+)/(?<file>.+)$ {
 ## 交付边界 / 依赖
 
 1. **nginx**：两条必需 `location`（`/updates/archive/...`、`/updates/versions.json`）+ 一条可选（`/updates/prerelease/...`）。仓库外，需运维配合。
-2. **ModelScope `resolve` 直链格式**：需实测确认，填入 nginx 与 `version-catalog.ts` 常量（本设计用占位 `https://dshdesktop.com/...`，实际客户端只依赖 `dshdesktop.com` 域名，直链格式仅 nginx 关心）。
+2. **ModelScope `resolve` 直链格式**：需实测确认，填入 nginx 与 `version-catalog.ts` 常量（本设计用占位 `https://github.com/lingda-ai/dsh-desktop `dshdesktop.com` 域名，直链格式仅 nginx 关心）。
 3. **首个归档版本**：`versions.json` 只包含 `release.yml` 改造上线后发布的版本；历史版本如需回退，需手动补传 `releases/archive/<version>/` 并重跑索引脚本（一次性运维操作，可选）。
 
 ## 风险
@@ -337,7 +337,7 @@ GitHub Actions → Release desktop installers → Run workflow：
 
 ### 4. 发布后自检
 
-- `curl -sL https://dshdesktop.com/updates/versions.json` 返回本次版本。
-- `curl -sIL https://dshdesktop.com/updates/archive/<version>/latest-mac.yml` 最终 200。
+- `curl -sL https://github.com/lingda-ai/dsh-desktop 返回本次版本。
+- `curl -sIL https://github.com/lingda-ai/dsh-desktop 最终 200。
 - 客户端「检查更新 → 安装其它版本…」能列出并选择版本。
 - GitHub Release 正文为中文结构化文案（首行 `# DSH Desktop v<version> — …`）。

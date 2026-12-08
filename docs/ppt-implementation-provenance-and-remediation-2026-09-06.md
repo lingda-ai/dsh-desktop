@@ -4,7 +4,7 @@
 
 ## 发布状态（2026-09-08 更新）
 
-下述命名调整、模板清理与扩展、版式精修和校验反馈优化，已通过 [PR #328](https://github.com/dataelement/dsh-desktop/pull/328) 和 [PR #332](https://github.com/dataelement/dsh-desktop/pull/332) 合并，并包含在 [0.8.0-rc.3](https://github.com/dataelement/dsh-desktop/releases/tag/0.8.0-rc.3) 中。当前维护说明见 [PPT runtime README](../packages/ppt-runtime/README.md)。以下测试数字和未验证项保留为各阶段的历史记录。
+下述命名调整、模板清理与扩展、版式精修和校验反馈优化，已通过 [PR #328](https://github.com/lingda-aient/dsh-desktop/pull/328) 和 [PR #332](https://github.com/lingda-aient/dsh-desktop/pull/332) 合并，并包含在 [0.8.0-rc.3](https://github.com/lingda-aient/dsh-desktop/releases/tag/0.8.0-rc.3) 中。当前维护说明见 [PPT runtime README](../packages/ppt-runtime/README.md)。以下测试数字和未验证项保留为各阶段的历史记录。
 
 ## 后续：命名与十套模板接入
 
@@ -89,6 +89,6 @@ AGPL 不等于禁止商用，也不能仅因“参考风格”就断言整个产
 3. 旧会话的失效模板 ID 回退到可用模板并提示，不删除用户已经生成的文件。检查安装包和加载路径，确保旧归档、缓存不会继续提供被排除素材。
 4. 另行重写来源不清的 Skill／`references/pptd.md` 等参考文档，依据自有实现描述能力；保留真实来源记录和仍适用的版权通知。模板替换不能被称为整项功能已完成版权清理。
 
-补充开发证据：Jianghan 的 8 月 26–27 日会话显示，曾直接研究本机 Kimi 客户端附带的 Skill、PPTD/CLI 文档和编译程序，并用 Kimi 生成的 PPTD 测试自有 TypeScript/PptxGenJS 转换器。可见会话截至 9 月 2 日，最终集成以 [PR #297](https://github.com/dataelement/dsh-desktop/pull/297) 和当前包内声明补充核对；不能仅以 `clean-room` 注释替代开发来源证据。
+补充开发证据：Jianghan 的 8 月 26–27 日会话显示，曾直接研究本机 Kimi 客户端附带的 Skill、PPTD/CLI 文档和编译程序，并用 Kimi 生成的 PPTD 测试自有 TypeScript/PptxGenJS 转换器。可见会话截至 9 月 2 日，最终集成以 [PR #297](https://github.com/lingda-aient/dsh-desktop/pull/297) 和当前包内声明补充核对；不能仅以 `clean-room` 注释替代开发来源证据。
 
 本报告是工程来源审查和风险分级。最终侵权判断及特定授权范围应由法务结合原始合同、文件与适用法确认。

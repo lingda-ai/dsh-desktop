@@ -25,7 +25,7 @@ JSIGN_NAME='Sample Desktop' JSIGN_URL='https://example.org/desktop/' \
   node scripts/release/sign-windows-unpacked.mjs release/win-unpacked
 ~~~
 
-Existing JSIGN_JAR and JSIGN_PIN_FILE credentials remain required for actual signing. Defaults remain DSH Desktop and https://www.dshdesktop.com. Names permit letters/numbers, spaces, dots, underscores and hyphens, start with a letter/number, have no surrounding whitespace and are limited to 80 characters. Product URLs require HTTPS and reject credentials, queries, fragments and whitespace. These parameters modify only Authenticode display metadata; binary discovery, existing vendor-signature retention, ETOKEN, SHA-256, RFC3161 timestamping, retries and signature extraction remain unchanged. The workflow's separate final-installer signing command must use the same product name.
+Existing JSIGN_JAR and JSIGN_PIN_FILE credentials remain required for actual signing. Defaults remain DSH Desktop and https://github.com/lingda-ai/dsh-desktop Names permit letters/numbers, spaces, dots, underscores and hyphens, start with a letter/number, have no surrounding whitespace and are limited to 80 characters. Product URLs require HTTPS and reject credentials, queries, fragments and whitespace. These parameters modify only Authenticode display metadata; binary discovery, existing vendor-signature retention, ETOKEN, SHA-256, RFC3161 timestamping, retries and signature extraction remain unchanged. The workflow's separate final-installer signing command must use the same product name.
 
 ## Signed-test uploads and notifications
 

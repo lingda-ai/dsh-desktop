@@ -78,11 +78,11 @@ describe('desktop workbench state', () => {
   })
   it('authorizes only published legacy identities for canonical repositories', () => {
     const allowed = authorizedStateMigrations({ workbenches: [{
-      id: 'dataelement/dsh-ming-life', workbenchId: 'wb-dataelement-dsh-ming-life', legacyWorkbenchIds: ['ming-life']
+      id: 'lingda-aient/dsh-ming-life', workbenchId: 'wb-lingda-aient-dsh-ming-life', legacyWorkbenchIds: ['ming-life']
     }] })
     expect([...allowed]).toEqual([
-      ['wb-dataelement-dsh-ming-life', 'dataelement/dsh-ming-life'],
-      ['ming-life', 'dataelement/dsh-ming-life']
+      ['wb-lingda-aient-dsh-ming-life', 'lingda-aient/dsh-ming-life'],
+      ['ming-life', 'lingda-aient/dsh-ming-life']
     ])
     expect(allowed.has('unknown')).toBe(false)
   })
@@ -115,7 +115,7 @@ describe('desktop workbench state', () => {
     await writeFile(join(root, 'state.json'), JSON.stringify({ revision: 7, state: legacy }))
     expect(await store.read()).toEqual({ revision: 7, state: { ...legacy, favorites: [] } })
 
-    const canonical = 'dataelement/dsh-ming-life'
+    const canonical = 'lingda-aient/dsh-ming-life'
     const migrated = { ...legacy, favorites: [], added: [canonical], pinned: [canonical], active: canonical,
       sessionBindings: { 'session-legacy': canonical }, recentSessions: { [canonical]: 'session-legacy' }, notes: { [canonical]: 'Keep this note' },
       hiddenWorkspaces: { [canonical]: ['workspace-b'] } }

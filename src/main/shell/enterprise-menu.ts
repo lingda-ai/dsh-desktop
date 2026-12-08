@@ -1,6 +1,6 @@
 import { desktopMenuMessages } from './menu-messages'
 
-export const ENTERPRISE_URL = 'https://dshdesktop.com/zh/enterprise/'
+export const ENTERPRISE_URL = ''
 
 export interface DesktopMenuItem {
   id?: string

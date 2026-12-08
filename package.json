@@ -1,20 +1,20 @@
 {
   "name": "dsh-desktop",
   "version": "0.12.1",
-  "description": "A cross-platform desktop shell for DeepSeek Harness.",
+  "description": "A cross-platform desktop client for the DeepSeek Harness runtime.",
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",
-  "author": "DataElement",
+  "author": "lingda-ai",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dataelement/dsh-desktop.git"
+    "url": "git+https://github.com/lingda-ai/dsh-desktop.git"
   },
   "bugs": {
-    "url": "https://github.com/dataelement/dsh-desktop/issues"
+    "url": "https://github.com/lingda-aient/dsh-desktop/issues"
   },
-  "homepage": "https://github.com/dataelement/dsh-desktop#readme",
+  "homepage": "https://github.com/lingda-ai/dsh-desktop#readme",
   "keywords": [
     "deepseek",
     "harness",
@@ -322,8 +322,8 @@
     "koffi": "3.1.5"
   },
   "build": {
-    "appId": "io.dsh.desktop",
-    "productName": "DSH Desktop",
+    "appId": "ai.lingda.dsh.desktop",
+    "productName": "Lingda DSH Desktop",
     "asar": true,
     "asarUnpack": [
       "**/*.{node,dylib,dll,so,exe}",
@@ -497,8 +497,9 @@
     ],
     "publish": [
       {
-        "provider": "generic",
-        "url": "https://dshdesktop.com/updates/latest/"
+        "provider": "github",
+        "owner": "lingda-ai",
+        "repo": "dsh-desktop"
       }
     ],
     "detectUpdateChannel": false,
@@ -554,7 +555,7 @@
         }
       ],
       "executableName": "dsh-desktop",
-      "maintainer": "DataElement",
+      "maintainer": "lingda-ai",
       "icon": "build/app-icon.png",
       "category": "Utility",
       "artifactName": "dsh-desktop-linux-${arch}-${version}.${ext}"
@@ -589,6 +590,19 @@
     },
     "beforePack": "scripts/release/prepare-dmg-background.cjs",
     "afterPack": "scripts/release/after-pack.cjs",
-    "afterSign": "scripts/release/notarize-macos.mjs"
+    "afterSign": "scripts/release/notarize-macos.mjs",
+    "extraMetadata": {
+      "dshDesktopIdentity": {
+        "productName": "Lingda DSH Desktop",
+        "userDataDirectory": "lingda-dsh-desktop",
+        "developmentUserDataDirectory": "lingda-dsh-desktop-dev"
+      },
+      "productName": "Lingda DSH Desktop"
+    }
+  },
+  "dshDesktopIdentity": {
+    "productName": "Lingda DSH Desktop",
+    "userDataDirectory": "lingda-dsh-desktop",
+    "developmentUserDataDirectory": "lingda-dsh-desktop-dev"
   }
 }

@@ -26,9 +26,9 @@ function uploadPrompt(
   if (!chinese) {
     return {
       type: 'question',
-      title: 'Send diagnostic report',
-      message: 'Send this diagnostic report to help investigate the problem?',
-      detail: `Version: ${report.version}\nFailure: ${report.kind}${countDetail}\n\nThe report is sent to https://dshdesktop.com/crash. It includes the installation ID, version, platform, failure time, error text, memory, process and graphics details, and up to the last 100 lines of harness.log (${String(report.lines.length)} lines this time).\n\nSend once applies only to this launch. Don't send discards the pending reports and the app keeps running.`,
+      title: 'Diagnostic report',
+      message: 'A diagnostic report was recorded locally for troubleshooting.',
+      detail: `Version: ${report.version}\nFailure: ${report.kind}${countDetail}\n\nThe report stays on this machine and is not uploaded anywhere. It includes the installation ID, version, platform, failure time, error text, memory, process and graphics details, and up to the last 100 lines of harness.log (${String(report.lines.length)} lines this time).\n\nSend once applies only to this launch. Don't send discards the pending reports and the app keeps running.`,
       buttons: ["Don't send", 'Send once'],
       defaultId: 0,
       cancelId: 0,
@@ -38,8 +38,8 @@ function uploadPrompt(
   return {
     type: 'question',
     title: '发送故障报告',
-    message: '是否发送本次故障报告，帮助排查问题？',
-    detail: `版本：${report.version}\n故障类型：${report.kind}${countDetail}\n\n报告将发送到 https://dshdesktop.com/crash，包含安装 ID、版本、平台、故障时间、错误信息、故障时的系统内存/进程资源和显卡信息，以及 harness.log 最后最多 100 行（本次 ${String(report.lines.length)} 行）。\n\n点击“发送一次”仅同意发送本次报告；选择“不发送”将丢弃本次待传报告，不影响继续使用。`,
+    message: '本次故障已在本机记录诊断报告，便于排查问题。',
+    detail: `版本：${report.version}\n故障类型：${report.kind}${countDetail}\n\n报告仅保存在本机，不会上传，内容包含安装 ID、版本、平台、故障时间、错误信息、故障时的系统内存/进程资源和显卡信息，以及 harness.log 最后最多 100 行（本次 ${String(report.lines.length)} 行）。\n\n点击“发送一次”仅同意发送本次报告；选择“不发送”将丢弃本次待传报告，不影响继续使用。`,
     buttons: ['不发送', '发送一次'],
     defaultId: 0,
     cancelId: 0,

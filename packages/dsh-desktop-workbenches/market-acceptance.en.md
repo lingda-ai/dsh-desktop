@@ -2,15 +2,15 @@
 
 Version: 2026-09-29 · The website is authoritative; DSH Desktop bundles a copy for offline use.
 
-Official page: https://dshdesktop.com/workbench/docs/market-acceptance-en/
+Official page: https://github.com/lingda-ai/dsh-desktop
 
-Markdown source for agents: https://dshdesktop.com/workbench/docs/market-acceptance-en.md
+Markdown source for agents: https://github.com/lingda-ai/dsh-desktop
 
-Before development or submission, see the [six-step quickstart](https://dshdesktop.com/workbench/docs/quickstart-en/) ([Markdown](https://dshdesktop.com/workbench/docs/quickstart-en.md)). [中文版](https://dshdesktop.com/workbench/docs/market-acceptance/).
+Before development or submission, see the [six-step quickstart](https://github.com/lingda-ai/dsh-desktop) ([Markdown](https://github.com/lingda-ai/dsh-desktop)). [中文版](https://github.com/lingda-ai/dsh-desktop).
 
-This document applies only when an author **wants to list a workbench in the Workbench Market**. For a workbench developed and used locally, meeting the [Workbench Development Standard](https://dshdesktop.com/workbench/docs/development-en/) and passing the local self-test is enough. There is no need to read this document, publish code, or upload materials.
+This document applies only when an author **wants to list a workbench in the Workbench Market**. For a workbench developed and used locally, meeting the [Workbench Development Standard](https://github.com/lingda-ai/dsh-desktop) and passing the local self-test is enough. There is no need to read this document, publish code, or upload materials.
 
-Listing follows the DSH plugin market model: the author places code in their own public GitHub repository and submits one listing PR to [awesome-dsh-workbench](https://github.com/dataelement/awesome-dsh-workbench). Descriptions and screenshots are needed only at this stage. The listing YAML and client index fields are defined by that repository's `catalog/README.md` and `schema/`; this document describes author and review requirements without redefining the fields.
+Listing follows the DSH plugin market model: the author places code in their own public GitHub repository and submits one listing PR to [awesome-dsh-workbench](https://github.com/lingda-aient/awesome-dsh-workbench). Descriptions and screenshots are needed only at this stage. The listing YAML and client index fields are defined by that repository's `catalog/README.md` and `schema/`; this document describes author and review requirements without redefining the fields.
 
 Rule levels are **required** (failure prevents listing or installation), **recommended**, and **optional**.
 
@@ -117,7 +117,7 @@ In the PR description, state the workbench purpose, local acceptance results, te
 
 | Item | DSH plugin market | Workbench Market |
 |---|---|---|
-| Listing repository | `awesome-dsh-plugin` | `dataelement/awesome-dsh-workbench` |
+| Listing repository | `awesome-dsh-plugin` | `lingda-aient/awesome-dsh-workbench` |
 | File | `data/plugins/<owner>__<repo>.yml` | `data/workbenches/<owner>__<repo>.yml` |
 | Categories | 23 plugin categories | 7 workbench categories |
 | Descriptions | `en` required, `zh` optional | Both `zh` and `en` required |
@@ -157,5 +157,5 @@ Checks unfinished due to network or quota are “incomplete,” not “passed.�
 ## References
 
 - DSH plugin market listing rules: [awesome-dsh-plugin contributing.md](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md), [dsh-market](https://github.com/dsh-market/dsh-market).
-- Workbench Market listing format: `catalog/README.md` and `schema/` in [awesome-dsh-workbench](https://github.com/dataelement/awesome-dsh-workbench).
-- Development rules: [Workbench Development Standard](https://dshdesktop.com/workbench/docs/development-en/).
+- Workbench Market listing format: `catalog/README.md` and `schema/` in [awesome-dsh-workbench](https://github.com/lingda-aient/awesome-dsh-workbench).
+- Development rules: [Workbench Development Standard](https://github.com/lingda-ai/dsh-desktop).

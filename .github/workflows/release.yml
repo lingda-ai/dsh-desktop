@@ -695,7 +695,6 @@ jobs:
               --tsretries 3 \
               --tsretrywait 10 \
               --name 'DSH Desktop' \
-              --url https://www.dshdesktop.com \
               --verbose \
               "$installer"; then
               break

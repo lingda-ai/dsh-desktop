@@ -38,28 +38,28 @@ export const QUICKSTART_EN_SOURCE = 'docs/workbench-quickstart.en.md'
 // Each document has a reading page for people and the Markdown source for Agents.
 export const SITE_DOCUMENTS = {
   development: {
-    file: 'docs/development.md', url: 'https://dshdesktop.com/workbench/docs/development.md',
-    page: 'docs/development/index.html', pageUrl: 'https://dshdesktop.com/workbench/docs/development/'
+    file: 'docs/development.md', url: 'https://github.com/lingda-ai/dsh-desktop',
+    page: 'docs/development/index.html', pageUrl: 'https://github.com/lingda-ai/dsh-desktop'
   },
   acceptance: {
-    file: 'docs/market-acceptance.md', url: 'https://dshdesktop.com/workbench/docs/market-acceptance.md',
-    page: 'docs/market-acceptance/index.html', pageUrl: 'https://dshdesktop.com/workbench/docs/market-acceptance/'
+    file: 'docs/market-acceptance.md', url: 'https://github.com/lingda-ai/dsh-desktop',
+    page: 'docs/market-acceptance/index.html', pageUrl: 'https://github.com/lingda-ai/dsh-desktop'
   },
   quickstart: {
-    file: 'docs/quickstart.md', url: 'https://dshdesktop.com/workbench/docs/quickstart.md',
-    page: 'docs/quickstart/index.html', pageUrl: 'https://dshdesktop.com/workbench/docs/quickstart/'
+    file: 'docs/quickstart.md', url: 'https://github.com/lingda-ai/dsh-desktop',
+    page: 'docs/quickstart/index.html', pageUrl: 'https://github.com/lingda-ai/dsh-desktop'
   },
   developmentEn: {
-    file: 'docs/development-en.md', url: 'https://dshdesktop.com/workbench/docs/development-en.md',
-    page: 'docs/development-en/index.html', pageUrl: 'https://dshdesktop.com/workbench/docs/development-en/', alternatePageUrl: 'https://dshdesktop.com/workbench/docs/development/', language: 'en'
+    file: 'docs/development-en.md', url: 'https://github.com/lingda-ai/dsh-desktop',
+    page: 'docs/development-en/index.html', pageUrl: 'https://github.com/lingda-ai/dsh-desktop', alternatePageUrl: 'https://github.com/lingda-ai/dsh-desktop', language: 'en'
   },
   acceptanceEn: {
-    file: 'docs/market-acceptance-en.md', url: 'https://dshdesktop.com/workbench/docs/market-acceptance-en.md',
-    page: 'docs/market-acceptance-en/index.html', pageUrl: 'https://dshdesktop.com/workbench/docs/market-acceptance-en/', alternatePageUrl: 'https://dshdesktop.com/workbench/docs/market-acceptance/', language: 'en'
+    file: 'docs/market-acceptance-en.md', url: 'https://github.com/lingda-ai/dsh-desktop',
+    page: 'docs/market-acceptance-en/index.html', pageUrl: 'https://github.com/lingda-ai/dsh-desktop', alternatePageUrl: 'https://github.com/lingda-ai/dsh-desktop', language: 'en'
   },
   quickstartEn: {
-    file: 'docs/quickstart-en.md', url: 'https://dshdesktop.com/workbench/docs/quickstart-en.md',
-    page: 'docs/quickstart-en/index.html', pageUrl: 'https://dshdesktop.com/workbench/docs/quickstart-en/', alternatePageUrl: 'https://dshdesktop.com/workbench/docs/quickstart/', language: 'en'
+    file: 'docs/quickstart-en.md', url: 'https://github.com/lingda-ai/dsh-desktop',
+    page: 'docs/quickstart-en/index.html', pageUrl: 'https://github.com/lingda-ai/dsh-desktop', alternatePageUrl: 'https://github.com/lingda-ai/dsh-desktop', language: 'en'
   }
 }
 

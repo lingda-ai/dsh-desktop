@@ -80,7 +80,7 @@ node node_modules/vitest/vitest.mjs run test/harness-dependency-baseline.test.mj
 | 20 | readme-parity：README.ru.md current facts | 同 #17，俄文 README | A/D/E/F 均失败 | **基线** |
 | 21 | readme-parity：README.es.md current facts | 同 #17，西班牙文 README | A/D/E/F 均失败 | **基线** |
 | 22 | readme-parity：README.pt.md current facts | 同 #17，葡萄牙文 README | A/D/E/F 均失败 | **基线** |
-| 23 | release：stable website / previews GitHub | 首次中断于 README 缺 `https://github.com/dataelement/dsh-desktop/releases` 字串断言；后续 Pre-release 检查尚未执行，不能声称其也已失败 | A/D/E/F 同一断言失败 | **基线**：发布 README 契约不满足 |
+| 23 | release：stable website / previews GitHub | 首次中断于 README 缺 `https://github.com/lingda-aient/dsh-desktop/releases` 字串断言；后续 Pre-release 检查尚未执行，不能声称其也已失败 | A/D/E/F 同一断言失败 | **基线**：发布 README 契约不满足 |
 | 24 | verify-asar-unpack：reject packed native binary | Helper 中 ASAR 虚拟目录语义干扰测试临时 Resources 清理，报 `ENOTEMPTY`，不是原预期验证器判定 | A/D 同错；E/F suite 4/4 PASS | **环境**：Electron ASAR filesystem 与 Node 不同 |
 | 25 | verify-asar-unpack：accept unpacked binary | 同 #24，正例 | A/D 同错；E/F PASS | **环境** |
 | 26 | verify-asar-unpack：reject missing physical payload | 同 #24，缺失物理文件负例 | A/D 同错；E/F PASS | **环境** |

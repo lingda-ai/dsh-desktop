@@ -1,12 +1,12 @@
-// Looks up a listing pull request on dataelement/awesome-dsh-workbench.
+// Looks up a listing pull request on lingda-aient/awesome-dsh-workbench.
 //
 // Opening the pull request is the submission, so Desktop stores nothing: the
 // user pastes the link and this reads its current state from GitHub. Only
 // pull requests in the market repository are accepted, so the route cannot be
 // used to query arbitrary URLs.
 
-export const MARKET_REPOSITORY = 'dataelement/awesome-dsh-workbench'
-const PULL_URL = /^https:\/\/github\.com\/dataelement\/awesome-dsh-workbench\/pull\/(\d{1,9})\/?(?:[?#].*)?$/i
+export const MARKET_REPOSITORY = 'lingda-aient/awesome-dsh-workbench'
+const PULL_URL = /^https:\/\/github\.com\/lingda-aient\/awesome-dsh-workbench\/pull\/(\d{1,9})\/?(?:[?#].*)?$/i
 const TIMEOUT_MS = 15_000
 
 export class SubmissionStatusError extends Error {

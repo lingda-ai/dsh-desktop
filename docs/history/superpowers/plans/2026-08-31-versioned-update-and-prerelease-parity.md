@@ -57,8 +57,8 @@
 **Interfaces:**
 - Consumes: nothing.
 - Produces:
-  - `export const STABLE_FEED_URL = 'https://dshdesktop.com/updates/latest/'`
-  - `export const VERSION_INDEX_URL = 'https://dshdesktop.com/updates/versions.json'`
+  - `export const STABLE_FEED_URL = 'https://github.com/lingda-ai/dsh-desktop
+  - `export const VERSION_INDEX_URL = 'https://github.com/lingda-ai/dsh-desktop
   - `export function archiveFeedUrl(version: string): string`
   - `export function compareVersions(a: string, b: string): -1 | 0 | 1`
   - `export interface AvailableRelease { version: string; tag: string; archiveUrl: string }`
@@ -81,12 +81,12 @@ import {
 
 describe('version-catalog constants', () => {
   it('points the stable feed and index at the dshdesktop domain', () => {
-    expect(STABLE_FEED_URL).toBe('https://dshdesktop.com/updates/latest/')
-    expect(VERSION_INDEX_URL).toBe('https://dshdesktop.com/updates/versions.json')
+    expect(STABLE_FEED_URL).toBe('https://github.com/lingda-ai/dsh-desktop)
+    expect(VERSION_INDEX_URL).toBe('https://github.com/lingda-ai/dsh-desktop)
   })
 
   it('builds a per-version archive feed url with a trailing slash', () => {
-    expect(archiveFeedUrl('1.2.3')).toBe('https://dshdesktop.com/updates/archive/1.2.3/')
+    expect(archiveFeedUrl('1.2.3')).toBe('https://github.com/lingda-ai/dsh-desktop)
   })
 })
 
@@ -108,14 +108,14 @@ describe('parseVersionIndex', () => {
   it('keeps well-formed entries and drops the rest', () => {
     const raw = {
       versions: [
-        { version: '1.2.3', tag: 'v1.2.3', archiveUrl: 'https://dshdesktop.com/updates/archive/1.2.3/' },
+        { version: '1.2.3', tag: 'v1.2.3', archiveUrl: 'https://github.com/lingda-ai/dsh-desktop },
         { version: '', tag: 'v0', archiveUrl: 'x' },
         { nope: true },
         42
       ]
     }
     expect(parseVersionIndex(raw)).toEqual([
-      { version: '1.2.3', tag: 'v1.2.3', archiveUrl: 'https://dshdesktop.com/updates/archive/1.2.3/' }
+      { version: '1.2.3', tag: 'v1.2.3', archiveUrl: 'https://github.com/lingda-ai/dsh-desktop }
     ])
   })
 
@@ -167,13 +167,13 @@ Expected: FAIL — cannot resolve `../src/main/update/version-catalog`.
 
 ```ts
 // src/main/update/version-catalog.ts
-export const STABLE_FEED_URL = 'https://dshdesktop.com/updates/latest/'
-export const VERSION_INDEX_URL = 'https://dshdesktop.com/updates/versions.json'
+export const STABLE_FEED_URL = 'https://github.com/lingda-ai/dsh-desktop
+export const VERSION_INDEX_URL = 'https://github.com/lingda-ai/dsh-desktop
 
 const INDEX_TIMEOUT_MS = 8_000
 
 export function archiveFeedUrl(version: string): string {
-  return `https://dshdesktop.com/updates/archive/${version}/`
+  return `https://github.com/lingda-ai/dsh-desktop
 }
 
 export interface AvailableRelease {
@@ -612,7 +612,7 @@ describe('buildVersionIndex', () => {
     expect(entry).toEqual({
       version: '3.4.5',
       tag: 'v3.4.5',
-      archiveUrl: 'https://dshdesktop.com/updates/archive/3.4.5/'
+      archiveUrl: 'https://github.com/lingda-ai/dsh-desktop
     })
   })
 
@@ -669,7 +669,7 @@ export function buildVersionIndex(archiveDirNames) {
     .map((version) => ({
       version,
       tag: `v${version}`,
-      archiveUrl: `https://dshdesktop.com/updates/archive/${version}/`
+      archiveUrl: `https://github.com/lingda-ai/dsh-desktop
     }))
   return { generatedAt: new Date().toISOString(), versions }
 }
@@ -1005,7 +1005,7 @@ Replace the single "Mirror release assets to ModelScope" step's Python heredoc s
           print("✅ Rebuilt releases/versions.json")
 ```
 
-**Note for the implementer:** the exact ModelScope listing call (`get_model_files` args / response shape) and `upload_file` signature must be verified against the installed `modelscope` version during implementation — adjust the field access (`Name`/`Path`/`Type`) to the real response. The `build-version-index.mjs` contract (JSON array of names in, index JSON out) is fixed; only the listing glue may change. If `get_model_files` cannot list directories in the installed version, fall back to deriving `names` from the archive folder just uploaded plus a fetch of the current `versions.json` via the public 302 URL (`curl -sL https://dshdesktop.com/updates/versions.json`), merged and de-duped before calling the script.
+**Note for the implementer:** the exact ModelScope listing call (`get_model_files` args / response shape) and `upload_file` signature must be verified against the installed `modelscope` version during implementation — adjust the field access (`Name`/`Path`/`Type`) to the real response. The `build-version-index.mjs` contract (JSON array of names in, index JSON out) is fixed; only the listing glue may change. If `get_model_files` cannot list directories in the installed version, fall back to deriving `names` from the archive folder just uploaded plus a fetch of the current `versions.json` via the public 302 URL (`curl -sL https://github.com/lingda-ai/dsh-desktop), merged and de-duped before calling the script.
 
 - [ ] **Step 4: Run tests**
 

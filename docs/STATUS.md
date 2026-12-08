@@ -4,7 +4,7 @@
 - 原稿的 `PingFang SC Regular / Semibold` 同时在字体名中编码字重，旧导入逻辑在 Windows 原样保留这些 Mac 字面名。Windows 导入现在显式使用微软雅黑常规／细体及原生粗字重，统一可见运行、段落默认与段尾的字体度量；Mac 字面、其他显式字体及原始对象坐标沿来源保留。
 - 转换版本 10／预览版本 11 使旧模板重传后重新生成；用户确认保存时沿原子流程保留身份、描述、创建时间、会话选择与历史备份。
 - 新 Windows 字体回归在旧代码上捕获 5 个字体变体的解析缺口；本机 207 文件／2051 项全量回归、41 项最终定向回归、类型检查、生产构建与新模块的分发内容一致性 PASS。原 11 页 PPT 的 Mac 转换源与修复前完全一致，Windows 字体选择路径的 11 页往返保持坐标并解析全部苹方字面。
-- [Windows/macOS 原生 CI](https://github.com/dataelement/dsh-desktop/actions/runs/38730759532) 各 41 项回归 PASS，实际 LibreOffice→PDF→PDFium 中文标题占宽分别为 143px／140px，缺失字体列表为空；合成 PPTX、PNG 与度量已归档。该验证对应代码提交 `25958ad1`。同事截图的实机复测、安装包与原生 Office 编辑保存重开沿独立验收记录。
+- [Windows/macOS 原生 CI](https://github.com/lingda-aient/dsh-desktop/actions/runs/38730759532) 各 41 项回归 PASS，实际 LibreOffice→PDF→PDFium 中文标题占宽分别为 143px／140px，缺失字体列表为空；合成 PPTX、PNG 与度量已归档。该验证对应代码提交 `25958ad1`。同事截图的实机复测、安装包与原生 Office 编辑保存重开沿独立验收记录。
 
 ## PPT 导入文字位置与图表轴显示修复 — 2026-10-14
 
@@ -47,7 +47,7 @@
 - 尚未绑定会话的格式切换还会清空已加载的 PPT 目录，引发再次加载。现在清理选择时保留目录缓存，首次进入 PPT 即使用已加载案例。
 - PPT 模式切换改为 Host 成功后同步提交模式与跨格式通知；等待期间保留当前区域并显示按钮 busy，失败保留原模式和错误。模式 / 模板操作用当前会话修订确认结果归属，过期结果保持丢弃；RPC 层的重复通知移到模式提交点。
 - 组合回归覆盖等待、成功、失败、后续 Word 选择与未绑定缓存。195 文件 / 1849 项完整回归（4 workers）、类型检查、修复版包内加载 / Office 转换和源 / 构建 / ASAR 一致性 PASS；严格开发签名和 ZIP CRC PASS。最终 Desktop Host 的逐帧视觉验收 NOT_RUN，由用户使用修复版包复测。
-- 已更新 [PR #683](https://github.com/dataelement/dsh-desktop/pull/683)，[修复版测试包与证据](/Users/dongjianghan/Documents/ChatGPT/workbuddy/outputs/office-ppt-mode-switch-20261012/delivery.md)。
+- 已更新 [PR #683](https://github.com/lingda-aient/dsh-desktop/pull/683)，[修复版测试包与证据](/Users/dongjianghan/Documents/ChatGPT/workbuddy/outputs/office-ppt-mode-switch-20261012/delivery.md)。
 
 
 ## Office + PPT #675 综合本地验证 — 2026-10-12
@@ -145,7 +145,7 @@
 ## 范围与基线
 
 - 范围：PPT 模板导入、预览、保存与复用；Word/Excel 按后续安排推进。
-- PR 目标：`dataelement/dsh-desktop:V0.12.0`，实现基线 SHA `8c9a9851073fd989c5896be56229343b60b3f05c`。本轮远程核对为 `1fe2cd4b1c9ca9e81f29a40ece180236aa02ec33`，新增变更为工作台指南日期、应用更新／关于交互和版本切换图标；PPT 运行包和依赖锁定契约保持一致。
+- PR 目标：`lingda-aient/dsh-desktop:V0.12.0`，实现基线 SHA `8c9a9851073fd989c5896be56229343b60b3f05c`。本轮远程核对为 `1fe2cd4b1c9ca9e81f29a40ece180236aa02ec33`，新增变更为工作台指南日期、应用更新／关于交互和版本切换图标；PPT 运行包和依赖锁定契约保持一致。
 - 工作分支：`codex/v012-ppt-template-review`；已将本次修改迁移到目标基线，依赖锁定 Harness `0.2.0-rc.2`、Electron `43.0.0`。
 - 用户已确认独立开发包本地测试通过，并授权统一提交 PR。该包基于 `a3116aeb` / Harness `0.1.7-rc.2`；新版基线的兼容验证单独记录。
 
@@ -357,7 +357,7 @@
 | 自定义 PPT 模板入口优化 | 已实现“全部”首卡创建入口、自定义模板优先排列、“自定义”筛选标签置于末尾 |
 | 上传后看不清 PPT 内容 | 已实现实际导出工程生成高清页图、整页等比显示，并修复字号、颜色及继承样式读取 |
 
-以上四项与此前约定的逐页进度、四行滚动、完成停留、双指缩放和复用入口均在 PR [#675](https://github.com/dataelement/dsh-desktop/pull/675)，目标分支为 `V0.12.0`。当前进入审查与合并阶段；高级 OOXML 能力及其他平台沿下述技术边界验收。
+以上四项与此前约定的逐页进度、四行滚动、完成停留、双指缩放和复用入口均在 PR [#675](https://github.com/lingda-aient/dsh-desktop/pull/675)，目标分支为 `V0.12.0`。当前进入审查与合并阶段；高级 OOXML 能力及其他平台沿下述技术边界验收。
 
 ## 本地测试产物清理 — 2026-10-12
 

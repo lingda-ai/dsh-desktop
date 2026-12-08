@@ -639,7 +639,7 @@ async function main(): Promise<void> {
       locale: menuLocale,
       appName: app.name,
       openEnterprise: () => {
-        void shell.openExternal(ENTERPRISE_URL).catch((error: unknown) => { console.error(error) })
+        if (ENTERPRISE_URL !== '') void shell.openExternal(ENTERPRISE_URL).catch((error: unknown) => { console.error(error) })
       },
       showAbout: () => {
         const target = desktopWindow
@@ -1464,7 +1464,7 @@ async function main(): Promise<void> {
         await presentAbout(owner, menuLocale)
         return
       case 'explore-enterprise':
-        await shell.openExternal(ENTERPRISE_URL)
+        if (ENTERPRISE_URL !== '') await shell.openExternal(ENTERPRISE_URL)
         return
       case 'quit':
         app.quit()

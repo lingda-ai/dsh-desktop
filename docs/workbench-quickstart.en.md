@@ -1,6 +1,6 @@
 # Workbench development: six-step quickstart
 
-Version: 2026-10-27 · For full rules, see the [Workbench Development Standard](https://dshdesktop.com/workbench/docs/development-en/); for listing, see the [Workbench Market Acceptance Standard](https://dshdesktop.com/workbench/docs/market-acceptance-en/).
+Version: 2026-10-27 · For full rules, see the [Workbench Development Standard](https://github.com/lingda-ai/dsh-desktop); for listing, see the [Workbench Market Acceptance Standard](https://github.com/lingda-ai/dsh-desktop).
 
 Local development, installation, and use require no GitHub account or repository URL. By default call `register({ title }, BusinessPanel)`, omit `repository`, and do not supply `id`. The host derives `local:<npm package name>` from the actual client package (`local:@scope/name` for scoped packages). Version or directory changes preserve identity; package renames create a new identity. Market submission separately uses a real repository and does not automatically migrate local sessions. For registration failures, check the package, stage, and reason in Workbench management; a successful reload clears the diagnostic. Use the native plugin installation UI or CLI supported by the current version, not an unavailable local installation API.
 

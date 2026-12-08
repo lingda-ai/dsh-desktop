@@ -100,7 +100,7 @@ index 31886d2ea0..2cb7f3da00 100644
 +                                onClick: () => importInput.current?.click(), children: t("desktopImport")
 +                            }), (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives_client.Button, {
 +                                variant: "outline",
-+                                onClick: () => window.open("https://www.dshdesktop.com/preset/", "_blank", "noopener,noreferrer"),
++                                onClick: () => void 0,
 +                                children: t("desktopAwesome")
 +                            })]
 +                        })]

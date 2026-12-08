@@ -515,7 +515,8 @@ function checkAfterResume(): void {
 }
 
 function supportsUpdates(): boolean {
-  return supportsAutoUpdates(app.isPackaged, process.platform)
+  // 本分支不接入上游更新通道：没有发布通道时不要静默回落到上游 feed。
+  return false
 }
 
 function errorMessage(error: unknown): string {

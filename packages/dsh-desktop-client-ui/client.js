@@ -233,11 +233,9 @@ window.__ModuleLoader__.load({
     }
 
     const ENTERPRISE_NS = 'dsh-desktop-enterprise-entry'
-    function EnterpriseEntry({ t }) {
-      return React.createElement('a', {
-        href: 'https://dshdesktop.com/zh/enterprise/', target: '_blank', rel: 'noopener noreferrer',
-        'data-dsh-enterprise-entry': true
-      }, t('learnMore'), React.createElement('span', { 'aria-hidden': true }, ' ↗'))
+    function EnterpriseEntry() {
+      // 本分支不提供企业版入口，也不链接外部站点。
+      return null
     }
 
     const REPAIR_NS = 'dsh-desktop-repair'

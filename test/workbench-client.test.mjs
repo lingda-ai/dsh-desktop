@@ -689,8 +689,8 @@ describe('desktop workbench client navigation', () => {
     const legacy = { ...emptyState(), added: ['ming-life'], pinned: ['ming-life'], favorites: ['ming-life'], active: 'ming-life',
       sessionBindings: { old: 'ming-life' }, recentSessions: { 'ming-life': 'old' }, notes: { 'ming-life': 'Keep me' }, hiddenWorkspaces: { 'ming-life': ['project-1'] } }
     const { service, request, saved } = await fixture(legacy)
-    service.remoteCatalog = [{ id: 'dataelement/dsh-ming-life', workbenchId: 'wb-dataelement-dsh-ming-life', legacyWorkbenchIds: ['ming-life'],
-      owner: 'dataelement', url: 'https://github.com/dataelement/dsh-ming-life', name: 'Ming Life', categoryName: '其他',
+    service.remoteCatalog = [{ id: 'lingda-aient/dsh-ming-life', workbenchId: 'wb-lingda-aient-dsh-ming-life', legacyWorkbenchIds: ['ming-life'],
+      owner: 'lingda-aient', url: 'https://github.com/lingda-aient/dsh-ming-life', name: 'Ming Life', categoryName: '其他',
       description: { zh: 'Ming Life' }, screenshots: [], version: '1.0.0', distribution: { name: 'ming-life' } }]
 
     service.migrateLegacyWorkbenchIds()
@@ -698,9 +698,9 @@ describe('desktop workbench client navigation', () => {
 
     expect(request).toHaveBeenCalledWith('/api/desktop-workbenches/state/migrate', expect.objectContaining({ method: 'POST' }))
     expect(saved()).toEqual({ revision: 1, state: { ...legacy,
-      added: ['dataelement/dsh-ming-life'], pinned: ['dataelement/dsh-ming-life'], favorites: ['dataelement/dsh-ming-life'], active: 'dataelement/dsh-ming-life',
-      sessionBindings: { old: 'dataelement/dsh-ming-life' }, recentSessions: { 'dataelement/dsh-ming-life': 'old' }, notes: { 'dataelement/dsh-ming-life': 'Keep me' },
-      hiddenWorkspaces: { 'dataelement/dsh-ming-life': ['project-1'] } } })
+      added: ['lingda-aient/dsh-ming-life'], pinned: ['lingda-aient/dsh-ming-life'], favorites: ['lingda-aient/dsh-ming-life'], active: 'lingda-aient/dsh-ming-life',
+      sessionBindings: { old: 'lingda-aient/dsh-ming-life' }, recentSessions: { 'lingda-aient/dsh-ming-life': 'old' }, notes: { 'lingda-aient/dsh-ming-life': 'Keep me' },
+      hiddenWorkspaces: { 'lingda-aient/dsh-ming-life': ['project-1'] } } })
   })
 
   it('ignores workspace routing callbacks after disposal without reading the inactive host context', async () => {
@@ -884,8 +884,8 @@ describe('desktop workbench client navigation', () => {
   it('registers two real packages that share a generated fiber name and resolves calls by entry identity', async () => {
     const { service, ctx } = await fixture()
     service.remoteCatalog = [
-      { id: 'dataelement/dsh-site-selection', owner: 'dataelement', url: 'https://github.com/dataelement/dsh-site-selection', name: '门店选址', categoryName: '运营', description: { zh: '门店选址' }, screenshots: [], distribution: { name: 'dsh-site-selection' } },
-      { id: 'dataelement/dsh-ming-life', owner: 'dataelement', url: 'https://github.com/dataelement/dsh-ming-life', name: '玄学人生', categoryName: '其他', description: { zh: '玄学人生' }, screenshots: [], distribution: { name: 'ming-life' } }
+      { id: 'lingda-aient/dsh-site-selection', owner: 'lingda-aient', url: 'https://github.com/lingda-aient/dsh-site-selection', name: '门店选址', categoryName: '运营', description: { zh: '门店选址' }, screenshots: [], distribution: { name: 'dsh-site-selection' } },
+      { id: 'lingda-aient/dsh-ming-life', owner: 'lingda-aient', url: 'https://github.com/lingda-aient/dsh-ming-life', name: '玄学人生', categoryName: '其他', description: { zh: '玄学人生' }, screenshots: [], distribution: { name: 'ming-life' } }
     ]
 
     setFiberPackage(ctx, 'dsh-site-selection', 'cf')
@@ -894,11 +894,11 @@ describe('desktop workbench client navigation', () => {
     service.register({ title: '玄学人生' }, () => null)
 
     expect([...service.providers.keys()]).toEqual(expect.arrayContaining(['dsh-site-selection', 'ming-life']))
-    expect([...service.catalog.keys()]).toEqual(expect.arrayContaining(['dataelement/dsh-site-selection', 'dataelement/dsh-ming-life']))
-    expect(service.getSnapshot().catalog.filter(entry => entry.installed).map(entry => entry.catalogId)).toEqual(expect.arrayContaining(['dataelement/dsh-site-selection', 'dataelement/dsh-ming-life']))
-    await service.add('dataelement/dsh-site-selection')
-    await service.add('dataelement/dsh-ming-life')
-    await service.open('dataelement/dsh-site-selection')
+    expect([...service.catalog.keys()]).toEqual(expect.arrayContaining(['lingda-aient/dsh-site-selection', 'lingda-aient/dsh-ming-life']))
+    expect(service.getSnapshot().catalog.filter(entry => entry.installed).map(entry => entry.catalogId)).toEqual(expect.arrayContaining(['lingda-aient/dsh-site-selection', 'lingda-aient/dsh-ming-life']))
+    await service.add('lingda-aient/dsh-site-selection')
+    await service.add('lingda-aient/dsh-ming-life')
+    await service.open('lingda-aient/dsh-site-selection')
     setFiberPackage(ctx, 'dsh-site-selection', 'cf')
     expect(service.isActive()).toBe(true)
     setFiberPackage(ctx, 'ming-life', 'cf')
@@ -908,7 +908,7 @@ describe('desktop workbench client navigation', () => {
 
   it('rejects a repeated real package entry even if its generated fiber name changes', async () => {
     const { service, ctx } = await fixture()
-    service.remoteCatalog = [{ id: 'dataelement/dsh-ming-life', owner: 'dataelement', url: 'https://github.com/dataelement/dsh-ming-life', name: '玄学人生', categoryName: '其他', description: { zh: '玄学人生' }, screenshots: [], distribution: { name: 'ming-life' } }]
+    service.remoteCatalog = [{ id: 'lingda-aient/dsh-ming-life', owner: 'lingda-aient', url: 'https://github.com/lingda-aient/dsh-ming-life', name: '玄学人生', categoryName: '其他', description: { zh: '玄学人生' }, screenshots: [], distribution: { name: 'ming-life' } }]
     setFiberPackage(ctx, 'ming-life', 'cf')
     service.register({ title: '玄学人生' }, () => null)
     setFiberPackage(ctx, 'ming-life', 'another-generated-name')
@@ -1226,7 +1226,7 @@ describe('desktop workbench client navigation', () => {
     expect(development).toContain('https://dshdesktop.com/workbench/docs/development.md')
     expect(development).not.toContain('/api/desktop-workbenches/')
     expect(development).toContain('不需要处理市场投稿或发布')
-    expect(development).not.toContain('dataelement/awesome-dsh-workbench')
+    expect(development).not.toContain('lingda-aient/awesome-dsh-workbench')
     expect(development).not.toContain('CONTRIBUTING.md')
     // The preset-package document describes Agent presets, not workbench packages.
     expect(development).not.toContain('preset-packages')
@@ -2784,8 +2784,8 @@ describe('workbench market screenshot and metadata display', () => {
     const status = vi.fn(async () => Response.json({ number: 12, status: 'merged' }))
     service.request = (url, options) => url.startsWith('/api/desktop-workbenches/submission-status') ? status(url) : original(url, options)
     const before = JSON.stringify(service.getSnapshot())
-    expect(await service.readSubmissionStatus('https://github.com/dataelement/awesome-dsh-workbench/pull/12')).toEqual({ number: 12, status: 'merged' })
-    expect(status).toHaveBeenCalledWith('/api/desktop-workbenches/submission-status?url=https%3A%2F%2Fgithub.com%2Fdataelement%2Fawesome-dsh-workbench%2Fpull%2F12')
+    expect(await service.readSubmissionStatus('https://github.com/lingda-aient/awesome-dsh-workbench/pull/12')).toEqual({ number: 12, status: 'merged' })
+    expect(status).toHaveBeenCalledWith('/api/desktop-workbenches/submission-status?url=https%3A%2F%2Fgithub.com%2Flingda-aient%2Fawesome-dsh-workbench%2Fpull%2F12')
     expect(JSON.stringify(service.getSnapshot())).toBe(before)
     expect(Market.toString()).toContain('h(SubmissionStatus, { service })')
     expect(code).toContain('需修改：审核者要求修改')
