@@ -63,7 +63,7 @@ dsh-plugin-skyport-kit
 
 装完元包后，界面多出五个面板，分布在四个位置，不需要额外开窗口。
 
-![插件面板在界面里的位置](docs/assets/plugin-panel-map.png)
+![插件面板在界面里的位置](https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/plugin-panel-map.png)
 
 > 上图是桌面端的布局示意，用来看清每个面板落在哪。web profile 下五个面板都在右栏，可以并存多个 tab。
 
@@ -83,19 +83,19 @@ dsh-plugin-skyport-kit
 
 右栏展开后的五个入口：
 
-![右栏里的五个面板入口](docs/assets/panel-rail.png)
+![右栏里的五个面板入口](https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-rail.png)
 
 <table>
 <tr>
-<td width="50%"><img src="docs/assets/panel-ledger.png" width="360"><br><sub>账本：2 次调用 ¥0.0124，缓存命中 11,776 tok 占输入 50%，省下 ¥0.0115</sub></td>
-<td width="50%"><img src="docs/assets/panel-skyport.png" width="360"><br><sub>空港：今日 5 个会话、¥0.0124、预算用掉 0.2%，三个站点全 online</sub></td>
+<td width="50%"><img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-ledger.png" width="360"><br><sub>账本：2 次调用 ¥0.0124，缓存命中 11,776 tok 占输入 50%，省下 ¥0.0115</sub></td>
+<td width="50%"><img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-skyport.png" width="360"><br><sub>空港：今日 5 个会话、¥0.0124、预算用掉 0.2%，三个站点全 online</sub></td>
 </tr>
 <tr>
-<td><img src="docs/assets/panel-fuel.png" width="360"><br><sub>航油：本周期已用 ¥0.0488 / ¥20.00，到线策略是降级到 v4-flash</sub></td>
-<td><img src="docs/assets/panel-blackbox.png" width="360"><br><sub>黑匣子：2 步的逐步成本，最贵一步 ¥0.0119，只记结构不记内容</sub></td>
+<td><img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-fuel.png" width="360"><br><sub>航油：本周期已用 ¥0.0488 / ¥20.00，到线策略是降级到 v4-flash</sub></td>
+<td><img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-blackbox.png" width="360"><br><sub>黑匣子：2 步的逐步成本，最贵一步 ¥0.0119，只记结构不记内容</sub></td>
 </tr>
 <tr>
-<td><img src="docs/assets/panel-hangar.png" width="360"><br><sub>机库：54 文件 / 71.1KB 快照，状态 intact，附一条可直接复制的回滚命令</sub></td>
+<td><img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/panel-hangar.png" width="360"><br><sub>机库：54 文件 / 71.1KB 快照，状态 intact，附一条可直接复制的回滚命令</sub></td>
 <td><b>安装、验证、踩坑的完整记录</b><br><br>含四条实测结论：凭据 <code>refs</code> 存的是密钥本身而非指针；账号侧鉴权不是 401 的根因（实测可共存）；面板入口在右栏 tab 条；价格表不认识新模型时会「有花费、无金额」。<br><br><a href="docs/verified-install.md">docs/verified-install.md</a></td>
 </tr>
 </table>
