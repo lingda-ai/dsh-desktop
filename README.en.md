@@ -61,7 +61,7 @@ It installs Skyport, Replay, Quota, Vault and Ledger in one step. Tower and Hubl
 
 ### What you see after installing
 
-The meta package adds four persistent areas to the UI. No extra window is needed:
+The meta package adds five panels across four places in the UI. No extra window is needed:
 
 ```mermaid
 flowchart LR
@@ -75,9 +75,12 @@ flowchart LR
     subgraph T["Task detail"]
         D["Replay timeline<br/>step duration and hotspot attribution"]
     end
-    E["Vault<br/>snapshots and one-click rollback"] -.-> C
+    subgraph G["Settings"]
+        E["Vault<br/>snapshots and one-click rollback"]
+    end
     A -.-> C
     B -.-> C
+    E -.-> C
 ```
 
 | Location | Panel | What you see first |
