@@ -125,6 +125,12 @@ tokens: input 2715 / output 322 / cacheRead 45568 / cacheWrite 0
 
 Harness carries native dependencies for the target platform, so every installer is built on the matching OS and architecture.
 
+## Community
+
+- Questions and usage: [GitHub Discussions](https://github.com/lingda-ai/dsh-desktop/discussions) — searchable, and answers stay here instead of vanishing in a chat group.
+- WeChat users (Chinese community): search the official account **LingdaAI / 灵搭AI** and reply `群` to get the group invite. The QR code is a static code — it does not expire.
+- Want to see what a real install looks like first: [verified install log](docs/verified-install.md).
+
 ## Development and architecture
 
 See `docs/`:
