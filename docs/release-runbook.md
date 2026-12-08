@@ -130,6 +130,8 @@ The workflow pins Jsign 7.5 by SHA-256 and uses the SafeNet `ETOKEN` store, SHA-
 
 Windows 签名本身走 `sign-windows` 自建 macOS runner 与 SafeNet UKey（见上文），该 runner 与证书只在本产品自己的发布流程里使用。没有 UKey 时只能发未签名安装包，不能临时借用他方证书。
 
+关闭 `verifyUpdateCodeSignature` 只表示「当前这一版没有签名可校验」，不是绕过校验的手段：`scripts/verify/update-qualification.md` 里那套签名/未签名接受与拒绝的验证仍然照旧执行，一旦开始签名就必须把开关恢复为 `true`，不得用关闭开关的方式让验证通过。
+
 
 ### App notarization network recovery
 
