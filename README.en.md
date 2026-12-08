@@ -59,6 +59,37 @@ dsh-plugin-skyport-kit
 
 It installs Skyport, Replay, Quota, Vault and Ledger in one step. Tower and Hublink are deliberately outside the bundle: Tower is task management, and Hublink needs an explicit `hubUrl` and refuses to start without one.
 
+### What you see after installing
+
+The meta package adds four persistent areas to the UI. No extra window is needed:
+
+```mermaid
+flowchart LR
+    subgraph S["Sidebar"]
+        A["Ledger<br/>session tokens / cost / cache hit"]
+        B["Quota<br/>today's budget left / breaker state"]
+    end
+    subgraph M["Main area"]
+        C["Skyport cockpit<br/>spend · budget left · rollback available"]
+    end
+    subgraph T["Task detail"]
+        D["Replay timeline<br/>step duration and hotspot attribution"]
+    end
+    E["Vault<br/>snapshots and one-click rollback"] -.-> C
+    A -.-> C
+    B -.-> C
+```
+
+| Location | Panel | What you see first |
+|---|---|---|
+| Sidebar | Ledger | Session tokens, converted cost and cache-hit rate; turns amber near the budget |
+| Sidebar | Quota | Remaining share of the daily / weekly / monthly cap, and whether the breaker has downgraded the model |
+| Main area | Skyport | One overview card: spend, budget left, and whether the last change can still be rolled back |
+| Task detail | Replay | A timeline marking the slowest steps; switch to compare two sessions |
+| Settings | Vault | Snapshot list with time and change summary; one click to roll back |
+
+Without any plugin, DSH Desktop is a clean desktop host. These areas appear only when plugins are installed, and uninstalling returns the UI to its original state.
+
 Repositories live at `https://github.com/lingda-ai/<package>`, for example `https://github.com/lingda-ai/dsh-plugin-ledger`. Install steps, permission boundaries and the meta package are described in [docs/plugins.md](docs/plugins.md).
 
 ### Where plugins come from and where they land
