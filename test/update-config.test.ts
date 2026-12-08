@@ -35,7 +35,7 @@ describe('product update configuration', () => {
   it('fetches configured history and rewrites legacy archive URLs without requesting them', async () => {
     const config = parseDesktopUpdateConfig({ updatesBaseUrl: 'https://updates.example/product/', strategy: 'feed' })
     const request = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ versions: [
-      { version: '1.0.0', tag: 'v1.0.0', archiveUrl: 'https://dshdesktop.com/updates/archive/1.0.0/' },
+      { version: '1.0.0', tag: 'v1.0.0', archiveUrl: 'https://github.com/lingda-ai/dsh-desktop/releases/latest/download/archive/1.0.0/' },
       { version: '../escape', tag: 'invalid', archiveUrl: 'https://elsewhere.example/' }
     ] }) }))
     await expect(fetchAvailableReleases('2.0.0', request, config)).resolves.toEqual([
@@ -54,7 +54,7 @@ describe('product update configuration', () => {
       const service = new DesktopService({ stateDir: dir, logPath: join(dir, 'harness.log'), version: '1.0.0', platform: 'darwin', arch: 'arm64', request, confirmUpload: async () => false })
       await expect(service.checkUpdate(true, config)).resolves.toMatchObject({ updateAvailable: true, feedUrl })
       expect(request).toHaveBeenCalledWith(expect.stringContaining('https://policy.example/check?'), expect.any(Object))
-      feedUrl = 'https://dshdesktop.com/updates/archive/2.0.0/'
+      feedUrl = 'https://github.com/lingda-ai/dsh-desktop/releases/latest/download/archive/2.0.0/'
       await expect(service.checkUpdate(false, config)).rejects.toThrow('Invalid update policy')
     } finally { rmSync(dir, { recursive: true, force: true }) }
   })

@@ -241,14 +241,14 @@ Start by asking for the first piece of information still missing.`,
     // The website is the public home for both documents. Agents read Markdown;
     // people open the reading page. Bundled copies remain on the host for
     // compatibility, but the creation flow links to the current website version.
-    const DEVELOPMENT_DOC_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/development.md'
-    const ACCEPTANCE_DOC_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.md'
-    const DEVELOPMENT_PAGE_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/development.md'
-    const ACCEPTANCE_PAGE_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md'
-    const DEVELOPMENT_EN_DOC_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/development.md'
+    const DEVELOPMENT_DOC_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md'
+    const ACCEPTANCE_DOC_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.zh.md'
+    const DEVELOPMENT_PAGE_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md'
+    const ACCEPTANCE_PAGE_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.zh.md'
+    const DEVELOPMENT_EN_DOC_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.en.md'
     const ACCEPTANCE_EN_DOC_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md'
-    const DEVELOPMENT_EN_PAGE_URL = 'https://github.com/lingda-ai/dsh-desktop/tree/main/docs'
-    const ACCEPTANCE_EN_PAGE_URL = 'https://github.com/lingda-ai/dsh-desktop/tree/main/docs'
+    const DEVELOPMENT_EN_PAGE_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.en.md'
+    const ACCEPTANCE_EN_PAGE_URL = 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md'
     const developmentPageUrl = () => isEnglish() ? DEVELOPMENT_EN_PAGE_URL : DEVELOPMENT_PAGE_URL
     const acceptancePageUrl = () => isEnglish() ? ACCEPTANCE_EN_PAGE_URL : ACCEPTANCE_PAGE_URL
     const GUIDE_READING = `必须先实际获取并阅读全文在线工作台开发规范 Markdown：${DEVELOPMENT_DOC_URL} 。记录实际获取地址和文档版本；不能只凭已有知识或内置文档声称已阅读。只有在线获取失败时才可使用内置离线副本，并明确报告失败原因、离线来源和版本；离线副本是随版本打包的快照，不保证最新，不得默默替代在线规范。最新规范与当前运行版本冲突时，明确说明能力差异和受阻步骤，不得用旧规范覆盖在线规范。它包含包格式、运行规则和本地自测清单。`

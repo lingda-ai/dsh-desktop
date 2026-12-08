@@ -24,8 +24,8 @@ function deferred() {
 }
 
 describe('Awesome workbench published catalog', () => {
-  it('uses the DSH Desktop market domain', () => {
-    expect(DEFAULT_CATALOG_URL).toBe('https://market.dshdesktop.com/index.json')
+  it('ships without an external market domain', () => {
+    expect(DEFAULT_CATALOG_URL).toBe('')
   })
 
   it('uses the published repository identity as the workbench identity', () => {

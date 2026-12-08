@@ -2,17 +2,17 @@
 
 # 工作台开发规范
 
-版本：2026-10-27 · 以官网版本为准，DSH Desktop 内附文档副本供离线取用。
+版本：2026-10-27 · 以本仓库文档为准，DSH Desktop 内附文档副本供离线取用。
 
-官方地址：https://github.com/lingda-ai/dsh-desktop
+文档地址：https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md
 
-Markdown 原文（供 Agent 读取）：https://github.com/lingda-ai/dsh-desktop
+Markdown 原文（供 Agent 读取）：https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md
 
-六步速览：https://github.com/lingda-ai/dsh-desktop （[Markdown 原文](https://github.com/lingda-ai/dsh-desktop)）。
+六步速览：https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md （[Markdown 原文](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md)）。
 
 本文是开发工作台时由 AI 直接执行的规范。**只在本地开发、自己使用时，满足本文即可**：按第 3 节写好包，装到本机 DSH Desktop，按第 8 节自测通过，就可以正常使用，不需要公开代码，也不需要上传到任何地方。
 
-如果之后想把工作台上架到工作台市场，再阅读《工作台市场验收规范》：https://github.com/lingda-ai/dsh-desktop 。仓库公开、发布、简介、截图和收录 PR 的要求都在那一份里，本文不涉及。
+如果之后想把工作台上架到工作台市场，再阅读《工作台市场验收规范》：https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md 。仓库公开、发布、简介、截图和收录 PR 的要求都在那一份里，本文不涉及。
 
 工作台是一种 DSH 插件。它首先必须是一个合格的 DSH 插件包，能被 `dsh plugin add` 安装、被 Harness 加载；在此基础上，再向 Desktop 注册业务面板，并遵守工作台与会话、工作区的交互规则。
 
@@ -310,4 +310,4 @@ React.createElement('header', { 'data-dsh-workbench-toolbar': '' },
 ## 参考
 
 - DSH 插件打包与发布：deepseek-harness 仓库 `docs/user/develop/basic/publish.md`、`config.md`；包清单类型 `@deepseek-ai/dsh-package-manifest`；客户端模块加载 `@deepseek-ai/dsh-client-modules`。
-- 上架到工作台市场：《工作台市场验收规范》：https://github.com/lingda-ai/dsh-desktop 。
+- 上架到工作台市场：《工作台市场验收规范》：https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md 。

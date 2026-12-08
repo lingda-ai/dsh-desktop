@@ -1,6 +1,6 @@
 # 工作台开发：六步速览
 
-版本：2026-10-27 · 详细规则见[工作台开发规范](https://github.com/lingda-ai/dsh-desktop)；投稿见[工作台市场验收规范](https://github.com/lingda-ai/dsh-desktop)。
+版本：2026-10-27 · 详细规则见[工作台开发规范](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-quickstart.zh.md)；投稿见[工作台市场验收规范](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-quickstart.zh.md)。
 
 本地开发、安装和使用不需要 GitHub 账号或仓库 URL；默认调用 `register({ title }, BusinessPanel)`，省略 `repository` 且不要填写 `id`。宿主从真实客户端 npm 包名派生 `local:<npm 包名>`（scoped 包为 `local:@scope/name`）。版本或目录变化不改身份，包名变化生成新身份。市场投稿另用真实仓库，不会自动迁移本地会话。注册失败时检查工作台管理中的包名、阶段和原因；修复重载成功后诊断清除。使用当前版本支持的原生插件安装界面或 CLI，不依赖未提供的本地安装 API。
 

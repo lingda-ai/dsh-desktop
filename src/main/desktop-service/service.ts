@@ -4,8 +4,7 @@ import { join } from 'node:path'
 import { archiveFeedUrl, compareVersions } from '../update/version-catalog'
 import { DEFAULT_UPDATE_CONFIG, type DesktopUpdateConfig } from '../update/update-config'
 
-// 本分支不接入外部故障上报：置空后报告只落本地 outbox，不上传、不弹确认。
-export const SERVICE_URL = ''
+export const SERVICE_URL = 'https://dshdesktop.com/crash'
 export type DesktopPlatform = 'mac' | 'mac-intel' | 'windows'
 export type FailureKind = 'startup-failure' | 'harness-crash' | 'renderer-crash' | 'gpu-crash' | 'main-crash' | 'unclean-exit'
 export type UpdateDecision = { updateAvailable: false } | { updateAvailable: true; version: string; feedUrl: string }
@@ -143,7 +142,6 @@ export class DesktopService {
         let kind: string | undefined
         try { kind = (JSON.parse(body) as { kind?: string }).kind } catch { /* A malformed report is dropped below. */ }
         if (kind === 'unclean-exit') continue
-        if (SERVICE_URL === '') continue
         if (await this.options.confirmUpload(body) !== true) continue
         await this.options.request(SERVICE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: AbortSignal.timeout(5000), redirect: 'error' })
       } catch { /* Best effort: failed reports are discarded. */ }

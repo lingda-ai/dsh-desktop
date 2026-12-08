@@ -80,7 +80,7 @@ describe('sign-windows-unpacked', () => {
       '--name',
       'DSH Desktop',
       '--url',
-      'https://www.dshdesktop.com',
+      'https://github.com/lingda-ai/dsh-desktop',
       'C:\\test\\app.exe'
     ])
   })

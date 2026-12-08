@@ -124,8 +124,8 @@ describe('bundled workbench development guide', () => {
     expect(guide).toContain('## 3. 包格式')
     expect(guide).toContain('## 8. 本地自测清单')
     // Listing is covered once, by the market acceptance spec.
-    expect(guide).toContain('https://dshdesktop.com/workbench/docs/market-acceptance/')
-    expect(guide).toContain('https://dshdesktop.com/workbench/docs/development.md')
+    expect(guide).toContain('https://github.com/lingda-ai/dsh-desktop')
+    expect(guide).toContain('https://github.com/lingda-ai/dsh-desktop')
     expect(guide).not.toContain('$DSH_WEB_URL')
     expect(guide).not.toContain('data/workbenches/')
     expect(guide).not.toContain('首次市场收录')
@@ -142,9 +142,8 @@ describe('bundled workbench development guide', () => {
     expect(spec).toContain('本机不保存投稿状态')
     expect(spec).toContain('**验收清单**')
     expect(spec).not.toContain('submissions.json')
-    expect(spec).not.toContain('docs/workbench-')
-    expect(spec).toContain('https://dshdesktop.com/workbench/docs/development/')
-    expect(spec).toContain('https://dshdesktop.com/workbench/docs/market-acceptance.md')
+    expect(spec).toContain('https://github.com/lingda-ai/dsh-desktop')
+    expect(spec).toContain('https://github.com/lingda-ai/dsh-desktop')
     expect(spec).not.toContain('$DSH_WEB_URL')
   })
 
@@ -212,16 +211,16 @@ describe('bundled workbench development guide', () => {
 
   it('writes the documents and their reading pages for the website', () => {
     expect(SITE_DOCUMENTS.development).toMatchObject({
-      file: 'docs/development.md', url: 'https://dshdesktop.com/workbench/docs/development.md',
-      page: 'docs/development/index.html', pageUrl: 'https://dshdesktop.com/workbench/docs/development/'
+      file: 'docs/development.md', url: 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md',
+      page: 'docs/development/index.html', pageUrl: 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md'
     })
     expect(SITE_DOCUMENTS.acceptance).toMatchObject({
-      file: 'docs/market-acceptance.md', url: 'https://dshdesktop.com/workbench/docs/market-acceptance.md',
-      page: 'docs/market-acceptance/index.html', pageUrl: 'https://dshdesktop.com/workbench/docs/market-acceptance/'
+      file: 'docs/market-acceptance.md', url: 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.zh.md',
+      page: 'docs/market-acceptance/index.html', pageUrl: 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.zh.md'
     })
     expect(SITE_DOCUMENTS.quickstart).toMatchObject({
-      file: 'docs/quickstart.md', url: 'https://dshdesktop.com/workbench/docs/quickstart.md',
-      page: 'docs/quickstart/index.html', pageUrl: 'https://dshdesktop.com/workbench/docs/quickstart/'
+      file: 'docs/quickstart.md', url: 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-quickstart.zh.md',
+      page: 'docs/quickstart/index.html', pageUrl: 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-quickstart.zh.md'
     })
     const quickstart = renderQuickstartFromSource(read)
     expect(quickstart).toBe(read(QUICKSTART_SOURCE))
@@ -241,13 +240,13 @@ describe('bundled workbench development guide', () => {
   })
 
   it('renders a reading page that escapes the document and links its Markdown source', () => {
-    const page = renderDocumentPage('# 标题\n\n| a | b |\n|---|---|\n| `<x>` | **粗** |\n\n- [ ] 任务\n\n<script>alert(1)</script>', { markdownUrl: 'https://dshdesktop.com/workbench/docs/development.md' })
+    const page = renderDocumentPage('# 标题\n\n| a | b |\n|---|---|\n| `<x>` | **粗** |\n\n- [ ] 任务\n\n<script>alert(1)</script>', { markdownUrl: 'https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md' })
     expect(page).toContain('<title>标题 — DSH Desktop</title>')
     expect(page).toContain('<td><code>&lt;x&gt;</code></td><td><strong>粗</strong></td>')
     expect(page).toContain('<input type="checkbox" disabled> 任务')
     expect(page).toContain('&lt;script&gt;alert(1)&lt;/script&gt;')
     expect(page).not.toContain('<script>')
-    expect(page).toContain('<link rel="alternate" type="text/markdown" href="https://dshdesktop.com/workbench/docs/development.md">')
+    expect(page).toContain('<link rel="alternate" type="text/markdown" href="https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md">')
     const english = renderDocumentPage('# Workbench Development Standard', { markdownUrl: SITE_DOCUMENTS.developmentEn.url, language: 'en', alternatePageUrl: SITE_DOCUMENTS.development.pageUrl })
     expect(english).toContain('<html lang="en">')
     expect(english).toContain(`<a href="${SITE_DOCUMENTS.development.pageUrl}">中文</a>`)

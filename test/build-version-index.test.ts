@@ -61,7 +61,7 @@ describe('buildVersionIndex', () => {
     expect(entry).toEqual({
       version: '3.4.5',
       tag: 'v3.4.5',
-      archiveUrl: 'https://dshdesktop.com/updates/archive/3.4.5/'
+      archiveUrl: 'https://github.com/lingda-ai/dsh-desktop/releases/latest/download/archive/3.4.5/'
     })
   })
 

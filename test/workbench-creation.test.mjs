@@ -19,7 +19,7 @@ function setup() {
   const options = {
     ctx, signal: controller.signal, current: () => true, workspaceId: 'project-1',
     request: vi.fn(), activate: vi.fn(),
-    prompt: 'Read https://dshdesktop.com/workbench/docs/development.md and ask me about my idea.',
+    prompt: 'Read https://github.com/lingda-ai/dsh-desktop/workbench/docs/development.md and ask me about my idea.',
     errorText: key => key
   }
   return { options, ctx, input, state, controller }
@@ -59,7 +59,7 @@ describe('new workbench conversation', () => {
   it('uses a durable reference codec that previews, copies and serializes the exact original instructions', async () => {
     const open = vi.fn()
     const source = createInstructionSource(open)
-    const text = 'Original full instructions\nhttps://dshdesktop.com/workbench/docs/development.md'
+    const text = 'Original full instructions\nhttps://github.com/lingda-ai/dsh-desktop/workbench/docs/development.md'
     expect(source.name).toBe(INSTRUCTION_SOURCE)
     expect(source.codec.clipboardText(text)).toBe(text)
     expect(await source.codec.serialize(text)).toBe(text)

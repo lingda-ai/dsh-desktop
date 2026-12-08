@@ -2,15 +2,15 @@
 
 Version: 2026-10-27 · The website is authoritative; DSH Desktop bundles a copy for offline use.
 
-Official page: https://github.com/lingda-ai/dsh-desktop
+Official page: https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.en.md
 
-Markdown source for agents: https://github.com/lingda-ai/dsh-desktop
+Markdown source for agents: https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.en.md
 
-Six-step quickstart: https://github.com/lingda-ai/dsh-desktop ([Markdown](https://github.com/lingda-ai/dsh-desktop)). [中文版](https://github.com/lingda-ai/dsh-desktop).
+Six-step quickstart: https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.en.md ([Markdown](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.en.md)). [中文版](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.en.md).
 
 This standard is intended for direct execution by an AI developing a workbench. **For local development and personal use, this document is sufficient**: build the package under Section 3, install it in the local DSH Desktop, and pass the Section 8 self-test. There is no requirement to publish code or upload anything.
 
-If the author later wants to list the workbench in the Workbench Market, also read the [Workbench Market Acceptance Standard](https://github.com/lingda-ai/dsh-desktop). Its separate rules cover a public repository, releases, descriptions, screenshots, and listing PRs.
+If the author later wants to list the workbench in the Workbench Market, also read the [Workbench Market Acceptance Standard](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.en.md). Its separate rules cover a public repository, releases, descriptions, screenshots, and listing PRs.
 
 A workbench is a DSH plugin. It must first be a valid DSH plugin package that `dsh plugin add` can install and Harness can load. It then registers a business panel with Desktop and follows the rules for workbenches, sessions, and workspaces.
 
@@ -308,4 +308,4 @@ Final delivery must list actual results and evidence: changed files, package ver
 ## References
 
 - DSH plugin packaging and publication: `docs/user/develop/basic/publish.md` and `config.md` in deepseek-harness; package manifest types in `@deepseek-ai/dsh-package-manifest`; client module loading in `@deepseek-ai/dsh-client-modules`.
-- Market listing: [Workbench Market Acceptance Standard](https://github.com/lingda-ai/dsh-desktop).
+- Market listing: [Workbench Market Acceptance Standard](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.en.md).

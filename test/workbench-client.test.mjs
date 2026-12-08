@@ -1223,7 +1223,7 @@ describe('desktop workbench client navigation', () => {
     expect(development).toContain('安装成功不能表述为全部验收通过')
     expect(development).toContain('不要声称已加载')
     // Prompts give the website as the one link; the bundled copies are for offline reading.
-    expect(development).toContain('https://dshdesktop.com/workbench/docs/development.md')
+    expect(development).toContain('https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.zh.md')
     expect(development).not.toContain('/api/desktop-workbenches/')
     expect(development).toContain('不需要处理市场投稿或发布')
     expect(development).not.toContain('lingda-aient/awesome-dsh-workbench')
@@ -1239,7 +1239,7 @@ describe('desktop workbench client navigation', () => {
     expect(submission).toContain('不要凭空声称已验证或直接提交')
     expect(submission).not.toContain('我的 DSH Desktop 工作台已经做好，也装到本机验证过了')
     expect(submission).toContain('工作台市场验收规范')
-    expect(submission).toContain('https://dshdesktop.com/workbench/docs/market-acceptance.md')
+    expect(submission).toContain('https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.zh.md')
     expect(submission).not.toContain('/api/desktop-workbenches/')
     expect(submission).toContain('catalog/README.md')
     expect(submission).toContain('data/workbenches/<owner>__<repo>.yml')
@@ -1276,7 +1276,7 @@ describe('desktop workbench client navigation', () => {
 
   it('provides English Agent prompts and English documentation URLs in English mode', () => {
     const development = developmentWorkbenchAgentPrompt(true)
-    expect(development).toContain('https://dshdesktop.com/workbench/docs/development-en.md')
+    expect(development).toContain('https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-standard.en.md')
     expect(development).toContain('What would you like to call this workbench?')
     expect(development).toContain('Ask only one necessary question at a time')
     expect(development).toContain('a provisional name is fine')
@@ -1287,7 +1287,7 @@ describe('desktop workbench client navigation', () => {
     expect(development).toContain('wait for my answer')
     expect(development).not.toContain('工作台开发规范')
     const submission = submissionWorkbenchAgentPrompt({ english: true, category: { id: 'other', name: '其他', names: { en: 'Other' } }, suggestion: 'Legal' })
-    expect(submission).toContain('https://dshdesktop.com/workbench/docs/market-acceptance-en.md')
+    expect(submission).toContain('https://github.com/lingda-ai/dsh-desktop/blob/main/docs/workbench-market-acceptance.en.md')
     expect(submission).toContain('category to other (Other)')
     expect(submission).toContain('suggest a new category: Legal')
     expect(submission).toContain('description.zh')

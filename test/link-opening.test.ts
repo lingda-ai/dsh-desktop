@@ -177,7 +177,7 @@ describe('configured http link clicks', () => {
 
     external.mockClear()
     browser = true
-    const outside = click(sessionLink('https://dshdesktop.com/zh/enterprise/', null))
+    const outside = click(sessionLink('https://github.com/lingda-ai/dsh-desktop/zh/enterprise/', null))
     listener(outside)
     expect(outside.defaultPrevented).toBeUndefined()
     expect(outside.propagationStopped).toBeUndefined()
