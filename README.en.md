@@ -65,23 +65,47 @@ The meta package adds five panels across four places in the UI. No extra window 
 
 ![Where the plugin panels sit](docs/assets/plugin-panel-map.png)
 
-> This is a layout schematic showing where each panel lands. Real rendering follows the version and window width.
-
-For a real render, here is the ledger at three widths with the same session data:
-
-![Ledger panel, real render](docs/assets/plugin-ledger.png)
+> This is the desktop layout schematic, showing where each panel lands. In the `web` profile all five live in the right rail and can stay open as separate tabs.
 
 | Location | Panel | What you see first |
 |---|---|---|
-| Sidebar | Ledger | Session tokens, converted cost and cache-hit rate; turns amber near the budget |
-| Sidebar | Quota | Remaining share of the daily / weekly / monthly cap, and whether the breaker has downgraded the model |
-| Main area | Skyport | One overview card: spend, budget left, and whether the last change can still be rolled back |
-| Task detail | Replay | A timeline marking the slowest steps; switch to compare two sessions |
-| Settings | Vault | Snapshot list with time and change summary; one click to roll back |
+| Sidebar | Ledger | Tokens, cost and cache-hit rate for this session; turns red as the budget runs out |
+| Sidebar | Fuel | Remaining share of the day / week / month quota, and whether the downgrade fired |
+| Main area | Skyport | One card: today's spend, budget left, whether the last change can be rolled back |
+| Task detail | Blackbox | A timeline with the most expensive step highlighted; compare two sessions |
+| Settings | Hangar | Snapshots with time and diff summary, one click to roll back |
 
-Without any plugin, DSH Desktop is a clean desktop host. These areas appear only when plugins are installed, and uninstalling returns the UI to its original state.
+With no plugins installed, DSH Desktop is a plain desktop host; the panels grow only after you install them, and disappear when you uninstall.
 
-Repositories live at `https://github.com/lingda-ai/<package>`, for example `https://github.com/lingda-ai/dsh-plugin-ledger`. Install steps, permission boundaries and the meta package are described in [docs/plugins.md](docs/plugins.md).
+### Verified on a real machine
+
+The screenshots below are not mock-ups: they come from a real install, a real session and real money on a Linux box. The host is the `web` profile of DeepSeek Harness `0.2.3-alpha.3`, the plugin is `@lingda-ai/dsh-plugin-skyport-kit@0.1.1`, the model `DeepSeek-V4.1-Flash`. The desktop app runs the same host and the same plugins.
+
+The five entries in the right rail:
+
+![Five panel entries in the right rail](docs/assets/panel-rail.png)
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/panel-ledger.png" width="360"><br><sub>Ledger: 2 calls, ¥0.0124, 11,776 cached tokens (50% of input), ¥0.0115 saved</sub></td>
+<td width="50%"><img src="docs/assets/panel-skyport.png" width="360"><br><sub>Skyport: 5 sessions today, ¥0.0124, 0.2% of budget used, three stations online</sub></td>
+</tr>
+<tr>
+<td><img src="docs/assets/panel-fuel.png" width="360"><br><sub>Fuel: ¥0.0488 used of ¥20.00, downgrade to v4-flash at the limit</sub></td>
+<td><img src="docs/assets/panel-blackbox.png" width="360"><br><sub>Blackbox: per-step cost over 2 steps, ¥0.0119 on the priciest, structure only</sub></td>
+</tr>
+<tr>
+<td><img src="docs/assets/panel-hangar.png" width="360"><br><sub>Hangar: a 54-file / 71.1KB snapshot, intact, with a copy-paste rollback command</sub></td>
+<td><b>Full install and verification record</b><br><br>Four measured findings: <code>refs</code> holds the secret itself rather than a pointer; account auth outranks the API key; panel entries sit in the right-rail tab strip; an unknown model in the price table yields spend without an amount.<br><br><a href="docs/verified-install.md">docs/verified-install.md</a></td>
+</tr>
+</table>
+
+The ledger also registers a `ledger_query` tool, so a session can ask what it has spent — measured reply:
+
+```
+cost: 0.004270 CNY
+tokens: input 2715 / output 322 / cacheRead 45568 / cacheWrite 0
+```
 
 ### Where plugins come from and where they land
 

@@ -65,11 +65,7 @@ dsh-plugin-skyport-kit
 
 ![插件面板在界面里的位置](docs/assets/plugin-panel-map.png)
 
-> 上图是布局示意，用来标清每个面板落在哪；实际渲染随版本与窗口宽度调整。
-
-真实渲染以账本为例（同一份会话数据，三种宽度）：
-
-![账本面板实拍](docs/assets/plugin-ledger.png)
+> 上图是桌面端的布局示意，用来看清每个面板落在哪。web profile 下五个面板都在右栏，可以并存多个 tab。
 
 | 位置 | 面板 | 第一眼看到的东西 |
 |---|---|---|
@@ -81,7 +77,35 @@ dsh-plugin-skyport-kit
 
 没有装任何插件时，DSH Desktop 就是一个干净的桌面宿主；装了插件才长出这些区域，卸载后界面回到原样。
 
-仓库地址统一在 `https://github.com/lingda-ai/<包名>`，例如 `https://github.com/lingda-ai/dsh-plugin-ledger`。安装方式、权限边界与元包说明见 [docs/plugins.md](docs/plugins.md)。
+### 真的装上跑一遍
+
+以下不是示意图，是在一台 Linux 机器上装完、真发会话、真花钱之后的截图。宿主是 DeepSeek Harness `0.2.3-alpha.3` 的 `web` profile，插件是 `@lingda-ai/dsh-plugin-skyport-kit@0.1.1`，模型 `DeepSeek-V4.1-Flash`。桌面端与它是同一套宿主、同一份插件。
+
+右栏展开后的五个入口：
+
+![右栏里的五个面板入口](docs/assets/panel-rail.png)
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/panel-ledger.png" width="360"><br><sub>账本：2 次调用 ¥0.0124，缓存命中 11,776 tok 占输入 50%，省下 ¥0.0115</sub></td>
+<td width="50%"><img src="docs/assets/panel-skyport.png" width="360"><br><sub>空港：今日 5 个会话、¥0.0124、预算用掉 0.2%，三个站点全 online</sub></td>
+</tr>
+<tr>
+<td><img src="docs/assets/panel-fuel.png" width="360"><br><sub>航油：本周期已用 ¥0.0488 / ¥20.00，到线策略是降级到 v4-flash</sub></td>
+<td><img src="docs/assets/panel-blackbox.png" width="360"><br><sub>黑匣子：2 步的逐步成本，最贵一步 ¥0.0119，只记结构不记内容</sub></td>
+</tr>
+<tr>
+<td><img src="docs/assets/panel-hangar.png" width="360"><br><sub>机库：54 文件 / 71.1KB 快照，状态 intact，附一条可直接复制的回滚命令</sub></td>
+<td><b>安装、验证、踩坑的完整记录</b><br><br>含四条实测结论：凭据 <code>refs</code> 存的是密钥本身而非指针；账号鉴权会抢在 API key 前面；面板入口在右栏 tab 条；价格表不认识新模型时会「有花费、无金额」。<br><br><a href="docs/verified-install.md">docs/verified-install.md</a></td>
+</tr>
+</table>
+
+账本还会向模型注册一个 `ledger_query` 工具，会话里可以直接问自己花了多少 —— 实测返回：
+
+```
+成本：0.004270 CNY
+Token：input 2715 / output 322 / cacheRead 45568 / cacheWrite 0
+```
 
 ### 插件从哪来、装到哪
 
