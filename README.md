@@ -96,7 +96,7 @@ dsh-plugin-skyport-kit
 </tr>
 <tr>
 <td><img src="docs/assets/panel-hangar.png" width="360"><br><sub>机库：54 文件 / 71.1KB 快照，状态 intact，附一条可直接复制的回滚命令</sub></td>
-<td><b>安装、验证、踩坑的完整记录</b><br><br>含四条实测结论：凭据 <code>refs</code> 存的是密钥本身而非指针；账号鉴权会抢在 API key 前面；面板入口在右栏 tab 条；价格表不认识新模型时会「有花费、无金额」。<br><br><a href="docs/verified-install.md">docs/verified-install.md</a></td>
+<td><b>安装、验证、踩坑的完整记录</b><br><br>含四条实测结论：凭据 <code>refs</code> 存的是密钥本身而非指针；账号侧鉴权不是 401 的根因（实测可共存）；面板入口在右栏 tab 条；价格表不认识新模型时会「有花费、无金额」。<br><br><a href="docs/verified-install.md">docs/verified-install.md</a></td>
 </tr>
 </table>
 

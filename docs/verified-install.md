@@ -134,16 +134,13 @@ refs:
 
 排查顺序建议：先 `curl` 验 key，再看 `~/.dsh/.credentials.yaml` 的 `refs`，最后才怀疑模型名或 baseURL。
 
-### 2. 账号鉴权会抢在 API key 前面
+### 2. 账号侧鉴权会掩盖问题，但它不是根因
 
-`web` profile 同时挂了 `llm-deepseek-api-key` 与 `llm-deepseek-account`。只要账号侧存在（哪怕 token 已失效），AUTH 失败就会盖掉 API key 那条路。临时验证可以在 profile 的 `cordis.patch.yml` 里关掉账号侧：
+`web` profile 同时挂着 `llm-deepseek-api-key` 与 `llm-deepseek-account`。排障时一度把账号侧整条禁用（`disabled: true`），401 依旧 —— 这说明问题不在账号，而在 key 本身。
 
-```yaml
-- id: llm-deepseek-account
-  disabled: true
-- id: deepseek-account
-  disabled: true
-```
+修好 `refs` 之后把账号侧原样恢复，会话照常完成（实测 `Completed in 3s`）。**两套鉴权可以共存，不需要为了用 API key 去关掉账号。**
+
+教训：看到 `API key is invalid` 先验 key 本身，不要先去关组件；关掉一个组件只会让你少一条线索。
 
 ### 3. 面板入口在右栏，不是主区域的 tab
 

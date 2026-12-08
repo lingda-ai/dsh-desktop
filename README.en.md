@@ -96,7 +96,7 @@ The five entries in the right rail:
 </tr>
 <tr>
 <td><img src="docs/assets/panel-hangar.png" width="360"><br><sub>Hangar: a 54-file / 71.1KB snapshot, intact, with a copy-paste rollback command</sub></td>
-<td><b>Full install and verification record</b><br><br>Four measured findings: <code>refs</code> holds the secret itself rather than a pointer; account auth outranks the API key; panel entries sit in the right-rail tab strip; an unknown model in the price table yields spend without an amount.<br><br><a href="docs/verified-install.md">docs/verified-install.md</a></td>
+<td><b>Full install and verification record</b><br><br>Four measured findings: <code>refs</code> holds the secret itself rather than a pointer; account auth is not the cause of the 401 (both routes coexist); panel entries sit in the right-rail tab strip; an unknown model in the price table yields spend without an amount.<br><br><a href="docs/verified-install.md">docs/verified-install.md</a></td>
 </tr>
 </table>
 
