@@ -129,11 +129,11 @@ Harness 包含目标平台的原生依赖，因此每个安装包都在对应操
 
 装不上、想聊两句、要内测，都从这里进。
 
-- 微信搜一搜公众号 **「灵搭AI」**，关注后回复 **「群」** 拿入群方式。公众号码是静态码，不会过期，仓库这边不用跟着换图。
+- 微信搜一搜公众号 **「林正深研」**（ID `linzhengview`），关注后回复 **「群」** 拿入群方式。公众号码是静态码，不会过期，仓库这边不用跟着换图。
 - 用法问题请开 [Discussions](https://github.com/lingda-ai/dsh-desktop/discussions)。能被搜到，后来的人不用重复问。
 - 只想看装完是什么样：见 [安装实录](docs/verified-install.md)。
 
-<img src="https://raw.githubusercontent.com/lingda-ai/dsh-desktop/main/docs/assets/wechat-official-account.png" width="200" alt="灵搭AI 公众号">
+<img src="https://raw.githubusercontent.com/lingda-ai/dsh-desktop/main/docs/assets/wechat-official-account.png" width="200" alt="林正深研 公众号">
 
 ## 开发与架构
 
