@@ -133,7 +133,7 @@ Harness 包含目标平台的原生依赖，因此每个安装包都在对应操
 - 用法问题请开 [Discussions](https://github.com/lingda-ai/dsh-desktop/discussions)。能被搜到，后来的人不用重复问。
 - 只想看装完是什么样：见 [安装实录](docs/verified-install.md)。
 
-<img src="https://raw.githubusercontent.com/lingda-ai/dsh-desktop/main/docs/assets/wechat-official-account.png" width="200" alt="林正深研 公众号">
+<img src="https://cdn.jsdelivr.net/gh/lingda-ai/dsh-desktop@main/docs/assets/wechat-official-account.png" width="200" alt="林正深研 公众号">
 
 ## 开发与架构
 
