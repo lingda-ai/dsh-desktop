@@ -91,7 +91,7 @@ describe('generic release product API', () => {
     const defaults = buildJsignArgs(common)
     const branded = buildJsignArgs({ ...common, name: 'Sample Desktop', url: 'https://example.org/desktop/' })
     expect(branded.slice(0, 16)).toEqual(defaults.slice(0, 16))
-    expect(branded).toEqual(defaults.map(value => value === 'DSH Desktop' ? 'Sample Desktop' : value === 'https://github.com/lingda-ai/dsh-desktop' ? 'https://example.org/desktop/' : value))
+    expect(branded).toEqual(defaults.map(value => value === 'Lingda DSH Desktop' ? 'Sample Desktop' : value === 'https://github.com/lingda-ai/dsh-desktop' ? 'https://example.org/desktop/' : value))
     for (const name of ['', '../Product', 'Product\n', 'Product*', 'x'.repeat(81)]) expect(() => buildJsignArgs({ ...common, name })).toThrow()
     for (const url of ['http://example.org', 'https://user:secret@example.org/', 'https://example.org/?token=secret', 'https://example.org/#secret', 'file:///tmp/a', 'https://example.org/ bad']) expect(() => buildJsignArgs({ ...common, url })).toThrow()
   })
@@ -112,7 +112,7 @@ describe('generic release product API', () => {
       expect(result.stdout).toContain('--name Sample Desktop --url https://example.org/desktop/')
       const fallbackResult = run({ JSIGN_NAME: '', JSIGN_URL: '' })
       expect(fallbackResult.status).toBe(0)
-      expect(fallbackResult.stdout).toContain('--name DSH Desktop --url https://github.com/lingda-ai/dsh-desktop')
+      expect(fallbackResult.stdout).toContain('--name Lingda DSH Desktop --url https://github.com/lingda-ai/dsh-desktop')
       expect(run({ JSIGN_URL: 'https://user:secret@example.org/' }).status).not.toBe(0)
       expect(run({ JSIGN_NAME: 'Bad\nName' }).status).not.toBe(0)
     } finally { await rm(root, { recursive: true, force: true }) }

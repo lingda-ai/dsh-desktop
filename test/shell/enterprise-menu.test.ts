@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { ENTERPRISE_URL, aboutMenuLabel, aboutUsesPage, buildDarwinDesktopMenu, buildWindowsApplicationMenu, enterpriseMenuLabel, externalUrlToOpen, insertFileMenu, safeModeMenuLabel, shortcutFileMenuLabels, standardMenuLabels, updateMenuLabel } from '../../src/main/shell/enterprise-menu'
 
 describe('enterprise entry', () => {
-  it('uses the product enterprise page for both languages', () => {
+  it('keeps menu labels and never links an external enterprise page', () => {
     expect(enterpriseMenuLabel('zh-CN')).toBe('了解企业版')
     expect(enterpriseMenuLabel('en-US')).toBe('Explore Enterprise')
     expect(updateMenuLabel('zh-CN')).toBe('检查更新…')
@@ -16,7 +16,7 @@ describe('enterprise entry', () => {
     expect(aboutUsesPage('dsh-app://app/', 'dsh-app')).toBe(true)
     expect(aboutUsesPage('dsh-app://app/index.html', 'dsh-app')).toBe(true)
     expect(aboutUsesPage('file:///tmp/splash.html', 'dsh-app')).toBe(false)
-    expect(externalUrlToOpen(ENTERPRISE_URL)).toBe(ENTERPRISE_URL)
+    expect(externalUrlToOpen(ENTERPRISE_URL)).toBeUndefined()
     expect(externalUrlToOpen('javascript:alert(1)')).toBeUndefined()
     expect(externalUrlToOpen('not a url')).toBeUndefined()
   })

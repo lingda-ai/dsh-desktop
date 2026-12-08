@@ -14,12 +14,12 @@ const PLATFORMS: Readonly<Record<string, DesktopPlatformAdapter>> = {
   darwin: {
     platform: 'darwin', clientPlatform: 'macos', caption: 'macos',
     nodeExecutable: 'helper', loginEnvironment: 'posix-shell',
-    officialAccount: true, officialUpdates: false, officialDiagnostics: false
+    officialAccount: true, officialUpdates: true, officialDiagnostics: false
   },
   win32: {
     platform: 'win32', clientPlatform: 'windows', caption: 'overlay',
     nodeExecutable: 'self', loginEnvironment: 'inherited',
-    officialAccount: true, officialUpdates: false, officialDiagnostics: false
+    officialAccount: true, officialUpdates: true, officialDiagnostics: false
   },
   linux: {
     platform: 'linux', clientPlatform: 'linux', caption: 'overlay',

@@ -37,6 +37,36 @@ Harness's plugin model is preserved: models, tools, skills, sessions, sandbox, s
 - External links open in the system browser.
 - Agent file and command actions are constrained by permission policy. Install only plugins you trust.
 
+## The lingda-ai plugin set
+
+DSH Desktop is only a host; capabilities come from plugins. lingda-ai maintains an open-source set of cost, recovery and observability plugins for the DeepSeek Harness ecosystem, all listed in the DSH plugin directory and installable by package name from the plugin center.
+
+| Plugin | Package | What it does |
+|---|---|---|
+| Ledger | `dsh-plugin-ledger` | Session cost ledger: per-session tokens, cost, cache-hit rate and a budget guard in the sidebar, plus a `ledger_query` tool for the agent |
+| Quota | `dsh-plugin-quota` | Cycle budgets and circuit breaking: daily/weekly/monthly spend caps that notify or downgrade the model at the limit |
+| Replay | `dsh-plugin-replay` | Black box for sessions: timeline, hotspot attribution and session comparison; records structure, not content |
+| Vault | `dsh-plugin-vault` | Configuration backup and rollback: snapshot before installing plugins or editing a profile, revert with one command; credentials are never copied |
+| Skyport | `dsh-plugin-skyport` | Cockpit: today's spend, remaining budget and whether the last change can still be rolled back, in one screen |
+| Tower | `dsh-plugin-tower` | Task tower: visualize work items, dependencies and delivery flow |
+| Hublink | `dsh-plugin-hublink` | LingPort collector: outbox, batched idempotent ingest, allowlist redaction, 0600 credentials |
+
+To get the panels without installing each one, use the meta package:
+
+```
+dsh-plugin-skyport-kit
+```
+
+It installs Skyport, Replay, Quota, Vault and Ledger in one step. Tower and Hublink are deliberately outside the bundle: Tower is task management, and Hublink needs an explicit `hubUrl` and refuses to start without one.
+
+Repositories live at `https://github.com/lingda-ai/<package>`, for example `https://github.com/lingda-ai/dsh-plugin-ledger`. Install steps, permission boundaries and the meta package are described in [docs/plugins.md](docs/plugins.md).
+
+### Where plugins come from and where they land
+
+- Plugins are decoupled from the desktop shell: the same plugin runs in DSH Desktop and in a plain CLI Harness.
+- Plugins land in a profile under the local user data directory, never in the install directory, so desktop upgrades keep them.
+- Install only plugins you trust. Plugins can read and write workspace files and run commands; Harness permission policy bounds what they can do.
+
 ### Platforms
 
 | Platform | Distribution | Status |

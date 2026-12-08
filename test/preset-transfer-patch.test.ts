@@ -579,7 +579,7 @@ describe('agent preset package transfer', () => {
     expect(patch).toContain('setImportId(event.target.value)')
     expect(patch).toContain('.dshpreset')
     expect(patch).toContain('copy.restart')
-    expect(patch).toContain('https://github.com/lingda-ai/dsh-desktop/preset/')
+    expect(patch).not.toContain('dshdesktop.com')
     expect(patch).toContain('"_blank", "noopener,noreferrer"')
     expect(patch).toContain('"aria-label": `${copy.export}: ${display.name}`')
   })

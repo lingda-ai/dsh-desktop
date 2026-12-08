@@ -108,7 +108,7 @@ describe('optional-capability product boundaries', () => {
     const packageJson = JSON.parse(await readFile(join(root, 'package.json'), 'utf8')) as {
       build: { publish: { url: string }[]; asarUnpack: string[]; mac: { extendInfo: Record<string, string> } }
     }
-    expect(packageJson.build.publish.map(item => item.url)).toEqual(['https://github.com/lingda-ai/dsh-desktop/releases/latest/download/latest/'])
+    expect(packageJson.build.publish).toEqual([{ provider: 'github', owner: 'lingda-ai', repo: 'dsh-desktop' }] as unknown as { url: string }[])
     expect(packageJson.build.asarUnpack).not.toContain('node_modules/@deepseek-ai/dsh-experimental-cua-macos/native/**/*')
     expect(packageJson.build.mac.extendInfo.NSScreenCaptureUsageDescription).toMatch(/Computer Use/)
     const sources = await Promise.all([

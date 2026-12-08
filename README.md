@@ -37,6 +37,36 @@ DSH Desktop 是 DeepSeek Harness 的桌面宿主。Harness 提供完整的智能
 - 外部链接交由系统浏览器打开。
 - Agent 的文件与命令操作受权限策略约束；请只安装可信来源的插件。
 
+## 灵搭插件矩阵
+
+DSH Desktop 本身只负责宿主，真正的能力来自插件。灵搭（lingda-ai）在 DeepSeek Harness 生态里开源了一组面向「成本、恢复、观测」的插件，均已收录在 DSH 插件目录中，可按包名在插件中心安装或直接导入本地包。
+
+| 插件 | 包名 | 作用 |
+|---|---|---|
+| 账本 | `dsh-plugin-ledger` | 会话成本账本：侧边栏实时显示本次会话的 tokens、花费、缓存命中率与预算守卫，并提供 `ledger_query` 工具供 Agent 自查 |
+| 航油 | `dsh-plugin-quota` | 周期预算与熔断：按日/周/月给 Agent 花费设额度，到线后通知或自动降级模型 |
+| 黑匣子 | `dsh-plugin-replay` | 会话回放：时间轴、热点归因、会话对比；只记结构不记内容 |
+| 机库 | `dsh-plugin-vault` | 配置备份与回滚：装插件、改 profile 前自动拍快照，改坏了用一条命令退回；凭据永不复制 |
+| 空港 | `dsh-plugin-skyport` | 驾驶舱：一屏看清今天花了多少、预算还剩多少、上次改动能不能退回 |
+| 塔台 | `dsh-plugin-tower` | 任务塔台：把工作项、依赖关系与交付流可视化 |
+| 数据链 | `dsh-plugin-hublink` | LingPort 采集端：outbox、批量幂等写入、白名单脱敏、0600 凭据 |
+
+如果只想用面板而不想逐个装，可以直接装元包：
+
+```
+dsh-plugin-skyport-kit
+```
+
+元包一次装齐空港、黑匣子、航油、机库、账本五个面板。塔台与数据链不在元包内：塔台偏任务管理，数据链需要显式配置 `hubUrl`，缺配置会拒绝启动。
+
+仓库地址统一在 `https://github.com/lingda-ai/<包名>`，例如 `https://github.com/lingda-ai/dsh-plugin-ledger`。安装方式、权限边界与元包说明见 [docs/plugins.md](docs/plugins.md)。
+
+### 插件从哪来、装到哪
+
+- 插件与桌面端解耦：同一份插件既能在 DSH Desktop 里跑，也能在纯 CLI 的 Harness 里跑。
+- 插件默认落在本机用户数据目录下的 profile 里，不写入安装目录，升级桌面端不会丢。
+- 只安装可信来源的插件。插件可以读写工作区文件、执行命令，能力边界由 Harness 的权限策略约束。
+
 ### 平台支持
 
 | 平台 | 分发形式 | 状态 |
