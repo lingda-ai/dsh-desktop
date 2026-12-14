@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "ES2015",
+    "moduleResolution": "node",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "*": [
+        "/home/user/ohos/sdk/ets/api/*",
+        "/home/user/ohos/sdk/ets/component/*",
+        "/home/user/ohos/sdk/ets/kits/*"
+      ]
+    },
+    "types": []
+  },
+  "include": [
+    "entry/src/main/ets/**/*.ets",
+    "entry/src/main/ets/**/*.d.ts",
+    "/home/user/ohos/sdk/ets/component/**/*.d.ts"
+  ],
+  "exclude": [
+    "entry/src/main/ets/pages/**"
+  ]
+}

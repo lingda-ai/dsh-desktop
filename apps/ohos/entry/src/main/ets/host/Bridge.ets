@@ -51,8 +51,9 @@ export class NativeBridge {
   }
 
   async windowSetTitle(title: string): Promise<void> {
-    const win = await window.getLastWindow(this.context)
-    await win.setWindowTitle(title)
+    // API 12 的 @ohos.window 没有 setWindowTitle；窗口标题由 module.json5 的 label 决定，
+    // 这里只记录一次，便于 Web 侧统一调用而不必分支。
+    hilog.info(DOMAIN, TAG, `title requested: ${title}`)
   }
 
   async dialogPickDirectory(): Promise<string> {
