@@ -1,7 +1,7 @@
 {
-  "name": "dsh-desktop",
-  "version": "0.12.1",
-  "description": "A cross-platform desktop client for the DeepSeek Harness runtime.",
+  "name": "lingwu",
+  "version": "1.0.0",
+  "description": "灵坞（Lingda Dock）—— 基于 DeepSeek Harness 的跨平台桌面 Agent 客户端。",
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",
@@ -12,7 +12,7 @@
     "url": "git+https://github.com/lingda-ai/dsh-desktop.git"
   },
   "bugs": {
-    "url": "https://github.com/lingda-aient/dsh-desktop/issues"
+    "url": "https://github.com/lingda-ai/dsh-desktop/issues"
   },
   "homepage": "https://github.com/lingda-ai/dsh-desktop#readme",
   "keywords": [
@@ -324,8 +324,8 @@
     "koffi": "3.1.5"
   },
   "build": {
-    "appId": "ai.lingda.dsh.desktop",
-    "productName": "Lingda DSH Desktop",
+    "appId": "ai.lingda.lingwu.desktop",
+    "productName": "Lingda Dock",
     "asar": true,
     "asarUnpack": [
       "**/*.{node,dylib,dll,so,exe}",
@@ -505,7 +505,7 @@
       }
     ],
     "detectUpdateChannel": false,
-    "artifactName": "dsh-desktop-${os}-${arch}.${ext}",
+    "artifactName": "lingwu-${os}-${arch}.${ext}",
     "mac": {
       "notarize": false,
       "category": "public.app-category.developer-tools",
@@ -556,11 +556,11 @@
           ]
         }
       ],
-      "executableName": "dsh-desktop",
+      "executableName": "lingwu",
       "maintainer": "lingda-ai",
       "icon": "build/app-icon.png",
       "category": "Utility",
-      "artifactName": "dsh-desktop-linux-${arch}-${version}.${ext}"
+      "artifactName": "lingwu-linux-${arch}-${version}.${ext}"
     },
     "win": {
       "icon": "build/icon.ico",
@@ -582,7 +582,7 @@
       ]
     },
     "nsis": {
-      "artifactName": "dsh-desktop-windows-${arch}-setup.${ext}",
+      "artifactName": "lingwu-windows-${arch}-setup.${ext}",
       "include": "build/installer.nsh",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
@@ -595,16 +595,16 @@
     "afterSign": "scripts/release/notarize-macos.mjs",
     "extraMetadata": {
       "dshDesktopIdentity": {
-        "productName": "Lingda DSH Desktop",
-        "userDataDirectory": "lingda-dsh-desktop",
-        "developmentUserDataDirectory": "lingda-dsh-desktop-dev"
+        "productName": "Lingda Dock",
+        "userDataDirectory": "lingwu",
+        "developmentUserDataDirectory": "lingwu-dev"
       },
-      "productName": "Lingda DSH Desktop"
+      "productName": "Lingda Dock"
     }
   },
   "dshDesktopIdentity": {
-    "productName": "Lingda DSH Desktop",
-    "userDataDirectory": "lingda-dsh-desktop",
-    "developmentUserDataDirectory": "lingda-dsh-desktop-dev"
+    "productName": "Lingda Dock",
+    "userDataDirectory": "lingwu",
+    "developmentUserDataDirectory": "lingwu-dev"
   }
 }

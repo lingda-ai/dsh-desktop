@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "object": "lingwuNative",
+  "methods": [
+    "windowMinimize",
+    "windowMaximize",
+    "windowClose",
+    "windowSetTitle",
+    "dialogPickDirectory",
+    "dialogPickFile",
+    "systemOpenExternal",
+    "systemRestartHost",
+    "systemQuit",
+    "notifyPost",
+    "clipboardReadText",
+    "clipboardWriteText",
+    "pathGetHomeDir",
+    "logWrite",
+    "updateCheck"
+  ]
+}

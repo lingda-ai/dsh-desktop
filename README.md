@@ -1,10 +1,12 @@
-# DSH Desktop
+# 灵坞 Lingda Dock
 
 跨平台桌面 Agent 客户端：基于 DeepSeek Harness 运行时，装完即用。
 
+> 灵坞是灵搭（Lingda）基于 DeepSeek Harness 构建的独立桌面应用，与深度求索不存在隶属、合作、授权或背书关系。"DeepSeek Harness" 为深度求索公司注册商标，此处仅用于说明技术来源与兼容性。
+
 ## 是什么
 
-DSH Desktop 是 DeepSeek Harness 的桌面宿主。Harness 提供完整的智能体运行时（模型、工具、会话、沙箱、调度、插件），DSH Desktop 负责把它做成一个可直接安装、可直接使用的桌面应用：启动时自动拉起本地 Harness 实例，管理端口与进程生命周期，打开即进入完整界面。
+灵坞是 DeepSeek Harness 的桌面宿主。Harness 提供完整的智能体运行时（模型、工具、会话、沙箱、调度、插件），灵坞负责把它做成一个可直接安装、可直接使用的桌面应用：启动时自动拉起本地 Harness 实例，管理端口与进程生命周期，打开即进入完整界面。
 
 - 不需要单独安装 Node 或命令行工具。
 - 数据独立于安装目录存放，升级不会丢失配置与会话。
@@ -117,11 +119,26 @@ Token：input 2715 / output 322 / cacheRead 45568 / cacheWrite 0
 
 | 平台 | 分发形式 | 状态 |
 |---|---|---|
-| macOS Apple Silicon | 已签名并通过公证的安装包 | 支持 |
-| macOS Intel | 已签名并通过公证的安装包 | 支持 |
-| Windows x64 | 已签名的安装包 | 支持 |
-| Windows ARM64 | — | 不支持 |
-| Linux | — | 不支持 |
+| macOS Apple Silicon | DMG / ZIP（构建配置已就绪） | 待发布（尚无正式安装包） |
+| macOS Intel | DMG / ZIP（构建配置已就绪） | 待发布（尚无正式安装包） |
+| Windows x64 | NSIS 安装包（构建配置已就绪） | 待发布（尚无正式安装包） |
+| Linux x64 | deb（仅开发构建） | 实验性 |
+| HarmonyOS PC（2in1） | HAP | 适配中，见 `apps/ohos` |
+
+> 当前仓库没有任何 Release，安装包尚未产出；上表只描述构建配置状态，不代表已发布可用。
+
+### 能力边界
+
+不同平台能力不完全一致，请按实际需要选择：
+
+| 能力 | macOS / Windows | HarmonyOS PC |
+|---|---|---|
+| 会话、工具、插件、工作台 | 支持 | 支持 |
+| 成本与可观测面板（账本 / 航油 / 空港） | 支持 | 支持 |
+| 会话来路回放与配置回滚（黑匣子 / 机库） | 支持 | 支持 |
+| Office 三件套 / PPT 生成 | 支持 | 不提供 |
+| Computer Use（操控其他窗口） | 支持 | 不提供 |
+| 本地终端命令 | 支持 | 不提供 |
 
 Harness 包含目标平台的原生依赖，因此每个安装包都在对应操作系统与架构上构建。
 
