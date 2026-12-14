@@ -49,3 +49,7 @@ docs/history/harness-0.2.2-rc.4-rc.5-test-cases.md
 
 # Local scratch scripts. Not product source.
 /.tmp-work/
+
+# lingwu native build outputs
+.tmp-native/
+apps/**/build/
