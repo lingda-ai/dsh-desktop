@@ -54,16 +54,27 @@ struct Index {
   RecoveryView() {
     Column({ space: 16 }) {
       Text('运行时未能启动').fontSize(18).fontWeight(FontWeight.Medium)
-      Text(this.hostError).fontSize(13).fontColor('#8A8A8A').textAlign(TextAlign.Center).padding({ left: 32, right: 32 })
+      Column({ space: 4 }) {
+        ForEach(this.errorLines(), (line: string) => {
+          Text(line).fontSize(12).fontColor('#8A8A8A').fontFamily('monospace').textAlign(TextAlign.Start).width('100%')
+        }, (line: string) => line)
+      }
+      .padding({ left: 32, right: 32 })
+      .width('100%')
       Button('重试').onClick(() => {
         this.hostError = ''
       })
       Button('导出日志').backgroundColor('#F0F0F0').fontColor('#333333').onClick(() => {
-        console.info('export logs requested')
+        this.bridge.logWrite('error', `recovery: ${this.hostError}`)
       })
     }
     .width('100%')
     .height('100%')
     .justifyContent(FlexAlign.Center)
+  }
+
+  private errorLines(): string[] {
+    const text: string = this.hostError.length > 0 ? this.hostError : '未知错误'
+    return text.split('\n')
   }
 }

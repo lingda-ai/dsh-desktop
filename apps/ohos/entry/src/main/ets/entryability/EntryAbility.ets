@@ -1,7 +1,7 @@
 import UIAbility from '@ohos.app.ability.UIAbility'
 import window from '@ohos.window'
 import hilog from '@ohos.hilog'
-import { NodeHost } from '../host/NodeHost'
+import { NodeHost, ProbeReport, failedChecks } from '../host/NodeHost'
 
 const DOMAIN: number = 0x0001
 const TAG: string = 'Lingwu'
@@ -23,6 +23,14 @@ export default class EntryAbility extends UIAbility {
 
     const homeDir: string = `${this.context.filesDir}/lingwu-home`
     try {
+      // Self-check first: a failed probe gives the recovery page a concrete reason instead of "启动失败".
+      const report: ProbeReport = await this.nodeHost.probe(homeDir)
+      if (!report.ok) {
+        const reason: string = failedChecks(report)
+        AppStorage.setOrCreate<string>('lingwu:hostError', reason.length > 0 ? reason : '运行时自检未通过')
+        hilog.error(DOMAIN, TAG, `probe failed: ${reason}`)
+        return
+      }
       const endpoint = await this.nodeHost.start(homeDir)
       AppStorage.setOrCreate<string>('lingwu:endpoint', endpoint.url)
       AppStorage.setOrCreate<boolean>('lingwu:hostReady', true)
