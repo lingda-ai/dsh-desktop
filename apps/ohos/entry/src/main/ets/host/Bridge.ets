@@ -81,18 +81,30 @@ export class NativeBridge {
   }
 
   async notifyPost(title: string, body: string): Promise<void> {
-    await notificationManager.publish({
-      id: Date.now() % 100000,
-      content: {
-        notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
-        normal: { title: title, text: body, additionalText: '' }
-      }
-    })
+    try {
+      await notificationManager.publish({
+        id: Date.now() % 100000,
+        content: {
+          notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
+          normal: { title: title, text: body, additionalText: '' }
+        }
+      })
+    } catch (error) {
+      // Notifications are best-effort: a denied permission must not break a tool run.
+      const message: string = error instanceof Error ? error.message : String(error)
+      hilog.warn(DOMAIN, TAG, `notification skipped: ${message}`)
+    }
   }
 
   async clipboardReadText(): Promise<string> {
-    const data = await pasteboard.getSystemPasteboard().getData()
-    return data.getPrimaryText()
+    try {
+      const data = await pasteboard.getSystemPasteboard().getData()
+      return data.getPrimaryText()
+    } catch (error) {
+      const message: string = error instanceof Error ? error.message : String(error)
+      hilog.warn(DOMAIN, TAG, `clipboard read failed: ${message}`)
+      return ''
+    }
   }
 
   async clipboardWriteText(text: string): Promise<void> {

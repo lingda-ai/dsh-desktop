@@ -1,3 +1,0 @@
-/home/user/lingwu-src/apps/ohos/entry/src/main/cpp/build/CMakeFiles/hello.dir
-/home/user/lingwu-src/apps/ohos/entry/src/main/cpp/build/CMakeFiles/edit_cache.dir
-/home/user/lingwu-src/apps/ohos/entry/src/main/cpp/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,8 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "灵坞 Lingda Dock 鸿蒙桌面端" },
+    { "name": "EntryAbility_desc", "value": "灵坞主窗口" },
+    { "name": "EntryAbility_label", "value": "灵坞" },
+    { "name": "pasteboard_reason", "value": "读取剪贴板内容，用于在会话中直接粘贴文本与链接" }
+  ]
+}

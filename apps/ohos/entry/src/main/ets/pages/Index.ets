@@ -10,7 +10,7 @@ struct Index {
   @StorageProp('lingwu:hostReady') hostReady: boolean = false
   @StorageProp('lingwu:hostError') hostError: string = ''
 
-  private bridge: NativeBridge = new NativeBridge(getContext(this) as common.UIAbilityContext)
+  private bridge: NativeBridge = new NativeBridge(this.getUIContext().getHostContext() as common.UIAbilityContext)
 
   build() {
     Column() {
